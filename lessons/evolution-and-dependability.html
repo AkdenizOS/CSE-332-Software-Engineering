@@ -1,0 +1,84 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Ch09–Ch10 + Dağıtık &amp; SaaS · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch09-evolution.pdf" target="_blank" rel="noopener noreferrer">Ch09 Slayt (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch10-dependable-systems.pdf" target="_blank" rel="noopener noreferrer">Ch10 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Yazılım Evrimi, Bakım ve Güvenilir Sistemler</h1>
+  <p class="lead">Miras sistem strateji matrisi, 3 bakım türü, Reengineering, Code Smells, Güvenilir süreçler, Yedeklilik vs. Çeşitlilik ve Dağıtık Sistemler / SaaS.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="evolution-and-legacy" data-min="5">
+  <h2>Yazılım Evrimi, Devir (Handover) Sorunları ve Miras Sistemler</h2>
+  <p>Büyük kurumların yazılım bütçesinin çoğunluğu yeni yazılım geliştirmeye değil, mevcut sistemleri değiştirmeye ve geliştirmeye harcanır. Bir sistemin yaşam döngüsü üç aşamadan geçer: <strong>Evolution</strong> (yeni özellikler eklenerek aktif gelişim), <strong>Servicing</strong> (yeni özellik yok; yalnızca hata giderme ve ortam uyarlaması) ve <strong>Phase-out</strong> (artık hiç değişiklik yapılmaz).</p>
+  <div class="box box--trap"><span class="box__label">Final Sınavı · Devir (Handover) Sorunları</span>
+    <p>Geliştirme ekibi ile bakım/evrim ekibi ayrı olduğunda <strong>handover problems</strong> doğar: (1) Yeni ekibin kodu anlaması (<em>program understanding</em>) çok zordur, (2) Geliştirme ekibinin bakımı kolay kod yazma motivasyonu düşer, (3) Bakım işi popüler olmadığından ekip daha deneyimsiz olabilir, (4) Dokümantasyon eksik/eski kalır.</p>
+  </div>
+  <div class="box box--rule"><span class="box__label">Kural · Miras Sistem (Legacy System) 2×2 Karar Matrisi (Ch09)</span>
+    <ul>
+      <li><strong>Düşük İş Değeri + Düşük Kalite:</strong> Hurdaya ayır (<strong>Scrap</strong>).</li>
+      <li><strong>Düşük İş Değeri + Yüksek Kalite:</strong> Normal bakım veya COTS ile değiştir.</li>
+      <li><strong>Yüksek İş Değeri + Düşük Kalite:</strong> Yeniden mühendislik uygula (<strong>Re-engineer</strong>) veya uygun sistemle değiştir (<strong>Replace</strong>).</li>
+      <li><strong>Yüksek İş Değeri + Yüksek Kalite:</strong> Normal evrimle geliştirmeye devam et.</li>
+    </ul>
+  </div>
+  <p><strong>3 Bakım Türü (Types of Maintenance):</strong> <em>Fault repairs</em> (hata/açık giderme), <em>Environmental adaptation</em> (yeni OS/donanıma uyarlama) ve <em>Functionality addition and modification</em> (yeni gereksinimler — bakım eforunun en büyük payı!). Bakım maliyeti ilk geliştirme maliyetinin $2\times\text{--}100\times$ katına ulaşabilir.</p>
+</section>
+
+<section class="lsec" id="reengineering-and-refactoring" data-min="4">
+  <h2>Reengineering, Refactoring ve 5 Code Smell</h2>
+  <p><strong>Software Reengineering (Yeniden Mühendislik)</strong>, eski bir miras sistemin işlevselliğini değiştirmeden onu daha anlaşılır ve bakımı kolay hâle getirmek için yapılandırmaktır (sıfırdan yazmaya göre daha düşük risk ve maliyet). Ch09 slayt 44'e göre <strong>5 reengineering faaliyeti</strong> vardır: <em>Source code translation</em>, <em>Reverse engineering</em>, <em>Program structure improvement</em>, <em>Program modularisation</em> ve <em>Data reengineering</em>. (<em>Documentation</em> bu 5 faaliyet arasında sayılmaz!)</p>
+  <p><strong>Refactoring (Refaktörleme)</strong> ise sistemin bozulmasını yavaşlatmak için geliştirme boyunca yapılan <em>sürekli önleyici bakımdır</em> — işlevsellik eklemez, yalnızca kodu temizler. Ch09 slayt 49–50'deki <strong>5 'Bad Smell'</strong>:</p>
+  <ol>
+    <li><strong>Duplicate code:</strong> Aynı kodun birden fazla yerde kopyalanması → ortak metoda çek.</li>
+    <li><strong>Long methods:</strong> Aşırı uzun metotlar → kısa metotlara böl.</li>
+    <li><strong>Switch (case) statements:</strong> Tipe göre dağılmış <code>switch</code> blokları → OO polimorfizm kullan.</li>
+    <li><strong>Data clumping:</strong> Hep birlikte gezen parametre/alan grupları → tek bir sınıfta kapsülle.</li>
+    <li><strong>Speculative generality:</strong> "Belki ileride lazım olur" diye yazılmış gereksiz soyutlamalar → sil.</li>
+  </ol>
+  <div data-exam-ref="final-2021-q12"></div>
+</section>
+
+<section class="lsec" id="dependable-systems" data-min="5">
+  <h2>Güvenilir Sistemler (Dependability), Yedeklilik ve Biçimsel Yöntemler</h2>
+  <p><strong>Dependability (Güvenilirlik)</strong>, kullanıcının sisteme duyduğu güven derecesini ifade eder. 5 temel boyutu vardır: <strong>Availability</strong> (erişilebilirlik), <strong>Reliability</strong> (beklendiği gibi hatasız çalışma), <strong>Safety</strong> (insana/çevreye zarar vermeme), <strong>Security</strong> (saldırılara direnç) ve <strong>Resilience</strong> (dayanıklılık). Erişilebilirlik, ortalama arızasız süre ($\text{MTTF}$) ve ortalama onarım süresi ($\text{MTTR}$) ile ölçülür:</p>
+  $$A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$$
+  <p>Sosyoteknik sistemlerde arızanın en büyük tekil kaynağı artık çoğu zaman <strong>operasyonel (insan) hatasıdır</strong>. Güvenilirliği artırmak için iki tamamlayıcı mekanizma kullanılır:</p>
+  <ul>
+    <li><strong>Redundancy (Yedeklilik):</strong> Kritik bileşenlerin yedeğini tutma (ör. yedek sunucu). Tek başına ortak yazılım hatasından korumaz.</li>
+    <li><strong>Diversity (Çeşitlilik):</strong> Yedek bileşenleri farklı işletim sistemi, farklı dil veya farklı ekiple gerçekleştirerek <strong>ortak-mod hatalarını (common-mode failures)</strong> önleme (ör. Airbus FCS vs. Boeing 777).</li>
+  </ul>
+  <div class="box box--rule"><span class="box__label">Kural · Güvenilir Süreçlerin 5 Niteliği (Ch10)</span>
+    <p><strong>Auditable</strong> (denetlenebilir), <strong>Diverse</strong> (çeşitli V&amp;V teknikleri), <strong>Documentable</strong> (belgelenebilir), <strong>Robust</strong> (süreç aksaklıklarından toparlanabilir) ve <strong>Standardized</strong> (standartlaştırılmış). <em>Dikkat:</em> <strong>Centralized</strong> bu 5 nitelikten biri değildir!</p>
+  </div>
+  <p><strong>Biçimsel Yöntemler (Formal Methods):</strong> Matematiksel belirtim ve kanıt kullanarak belirtim/kod uyuşmazlıklarını azaltır (<em>Verification-based</em>: belirtim ile kodun denkliğini kanıtlama; <em>Refinement-based</em>: belirtimi sistematik adımlarla koda dönüştürme). Maliyeti yüksek ve paydaşların anlaması zor olduğundan en çok emniyet-kritik sistemlerde maliyet-etkindir.</p>
+  <div data-exam-ref="final-2021-q08"></div>
+</section>
+
+<section class="lsec" id="distributed-and-saas" data-min="4">
+  <h2>Dağıtık Sistemler, Güvenlik Saldırıları ve SaaS (Final Odak)</h2>
+  <p>2020–21 Final sınavının yarısından fazlası dağıtık sistemler ve SaaS kavramlarına ayrılmıştır. Sınav için kritik özet:</p>
+  <ul>
+    <li><strong>Dağıtık sistem faydaları:</strong> <em>Resource sharing</em>, <em>Openness</em>, <em>Concurrency</em>, <em>Scalability</em>, <em>Fault tolerance</em> (<strong>Fault avoidance değil!</strong>).</li>
+    <li><strong>Dağıtık sistem tasarım meseleleri:</strong> <em>Transparency</em>, <em>Interoperability</em>, <em>Scalability</em>, <em>Security</em>, <em>Quality of service</em>, <em>Failure management</em> (<strong>Redundancy değil!</strong>).</li>
+    <li><strong>4 Saldırı Türü:</strong> <em>Interception</em> (dinleme), <em>Interruption</em> (kesinti/DoS), <em>Modification</em> (veriyi değiştirme), <em>Fabrication</em> (sahte mesaj/kimlik üretme).</li>
+    <li><strong>5 Dağıtık Mimari:</strong> <em>Master–Slave</em>, <em>Two-tier Client–Server</em> (<strong>Thin-client</strong>: istemcide yalnız sunum; <strong>Fat-client</strong>: sunucuda yalnız veritabanı, uygulama mantığı istemcide), <em>Multi-tier Client–Server</em>, <em>Distributed Component</em> ve <em>Peer-to-Peer (P2P)</em>.</li>
+    <li><strong>SaaS 3 Gerçekleştirim Faktörü:</strong> <strong>Configurability</strong> (kuruma göre yapılandırma), <strong>Multi-tenancy</strong> (her kuruma kendi izole sistemi gibi sunma) ve <strong>Scalability</strong> (büyük kullanıcı sayısına ölçeklenme).</li>
+  </ul>
+  <div data-exam-ref="final-2021-q01"></div>
+  <div class="quiz" id="cse332-l8-q1">
+    <p class="quiz__q">Bir bankanın eski COBOL çekirdek sistemi iş açısından hayati öneme sahip (yüksek iş değeri), ancak dokümantasyonu eksik ve her değişiklikte yeni hatalar çıkıyor (düşük teknik kalite). Ch09 matrisine göre hangi karar uygundur?</p>
+    <button class="quiz__opt">Sistemi hemen hurdaya ayırmak (Scrap)<span class="why">İş değeri yüksek bir sistemi hurdaya ayırmak iş süreçlerini durdurur.</span></button>
+    <button class="quiz__opt" data-correct>Sistemi yeniden mühendislikten geçirmek (Re-engineer) veya kademeli olarak değiştirmek (Replace)<span class="why">Yüksek iş değeri + Düşük teknik kalite bölgesinde Re-engineer veya Replace stratejisi önerilir.</span></button>
+    <button class="quiz__opt">Hiç dokunmadan Phase-out aşamasına almak<span class="why">Hayati bir sistemde değişiklikleri durdurmak iş ihtiyaçlarını karşılayamaz.</span></button>
+  </div>
+  <div class="quiz" id="cse332-l8-q2">
+    <p class="quiz__q">İki katmanlı (Two-tier) istemci–sunucu mimarisinde <strong>Thin-client</strong> ile <strong>Fat-client</strong> arasındaki fark nedir?</p>
+    <button class="quiz__opt" data-correct>Thin-client'ta istemcide yalnızca sunum (presentation) katmanı çalışır; Fat-client'ta uygulama mantığı da istemcide, sunucuda ise veritabanı çalışır<span class="why">2020–21 Final S6: Thin-client istemci yönetimini kolaylaştırır ama sunucu/ağ yükünü artırır; Fat-client işlem gücünü istemciye dağıtır ama güncelleme dağıtımını zorlaştırır.</span></button>
+    <button class="quiz__opt">Thin-client veritabanını istemci tarayıcısında tutar; Fat-client veritabanı kullanmaz<span class="why">Tam tersi: Thin-client'ta veri ve uygulama mantığı sunucudadır.</span></button>
+    <button class="quiz__opt">İkisi de Peer-to-Peer mimarisinin alt türleridir<span class="why">Thin ve Fat client, Two-tier Client–Server mimarisinin iki modelidir.</span></button>
+  </div>
+</section>
+
+</article>

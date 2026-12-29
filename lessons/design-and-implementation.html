@@ -1,0 +1,75 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Ch07 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch07-implementation.pdf" target="_blank" rel="noopener noreferrer">Ch07 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Tasarım Desenleri ve Gerçekleştirim</h1>
+  <p class="lead">Build vs. Buy (COTS), UML ile nesne yönelimli tasarım, GoF tasarım desenlerinin artı/eksileri, yazılım yeniden kullanımı, konfigürasyon yönetimi ve açık kaynak lisansları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="build-or-buy-ood" data-min="4">
+  <h2>Build vs. Buy (COTS) ve UML ile Nesne Yönelimli Tasarım</h2>
+  <p>Tasarım ve gerçekleştirim (implementation) iç içe geçen faaliyetlerdir. Ancak her yazılım sıfırdan kodlanmaz: birçok alanda hazır paket yazılımlar (<strong>COTS — Commercial Off-The-Shelf</strong>) satın alınıp yapılandırılabilir (<em>Buy</em>). Örneğin bir hastane kayıt sistemini sıfırdan yazmak yerine mevcut bir paketi uyarlamak daha ucuz ve hızlıdır — bu durumda tasarım süreci kod yazmaktan çok <strong>yapılandırma (configuration)</strong> yönetimine dönüşür.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Nesne Yönelimli Tasarımın 5 Adımı (Ch07 Weather Station)</span>
+    <ol>
+      <li>Sistemin bağlamını ve dış etkileşimlerini anlama ve tanımlama (<em>Context &amp; Use-case</em>).</li>
+      <li>Sistem mimarisini tasarlama (alt sistemler: <code>Communications</code>, <code>Data collection</code>, <code>Instruments</code>).</li>
+      <li>Sistemdeki başlıca nesne sınıflarını belirleme (isim/fiil analizi ve alan bilgisi).</li>
+      <li>Tasarım modellerini geliştirme (Sequence, State, Class diyagramları).</li>
+      <li>Bileşen arayüzlerini (interfaces) açıkça belirtme (iç veriyi gizleyip <code>get/set</code> veya servis metotlarını tanımlama).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="lsec" id="design-patterns" data-min="5">
+  <h2>Tasarım Desenleri (Design Patterns) — Problem, Çözüm ve Sonuçlar</h2>
+  <p><strong>Tasarım deseni (Design Pattern)</strong>, tekrarlayan bir nesne yönelimli tasarım problemine karşı soyut, yeniden kullanılabilir bir çözümdür. Bir desenin <strong>4 temel öğesi</strong> vardır: <em>Ad (Name)</em>, <em>Problem tanımı</em>, <em>Çözüm tanımı</em> ve <em>Sonuçlar / Ödünleşimler (Consequences)</em>.</p>
+  <div class="box box--example"><span class="box__label">Örnek · Ch07 Slaytlarındaki 4 Temel Desen ve Ödünleşimleri</span>
+    <ul>
+      <li><strong>Observer:</strong> Bir nesnenin durumu değiştiğinde birden fazla görünümü/nesneyi otomatik bilgilendirir. <em>Artı:</em> Gevşek bağlılık (loose coupling). <em>Eksi:</em> Çoklu görünümde performans optimizasyonu pratik değildir; unutulan abonelikler bellek sızıntısına yol açabilir.</li>
+      <li><strong>Façade:</strong> Karmaşık veya zamanla büyümüş bir alt sistem grubunun önüne tek, sade bir arayüz koyar. <em>Artı:</em> İstemci kodunu basitleştirir. <em>Eksi:</em> Alt sistemin gelişmiş özelliklerini gizleyebilir.</li>
+      <li><strong>Iterator:</strong> Koleksiyonun iç veri yapısından bağımsız standart dolaşma arayüzü sunar. <em>Artı:</em> Kapsüllemeyi korur. <em>Eksi:</em> Küçük koleksiyonlarda ek sınıf maliyeti yaratır.</li>
+      <li><strong>Decorator:</strong> Mevcut bir sınıfa çalışma zamanında (run-time) yeni davranış ekler. <em>Artı:</em> Kalıtım alt sınıf patlamasını önler. <em>Eksi:</em> Çok katmanlı sarmalayıcılar hata ayıklamayı zorlaştırır.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="but-2020-q01"></div>
+  <div class="quiz" id="cse332-l6-q1">
+    <p class="quiz__q">Bir kahve sipariş uygulamasında temel <code>Beverage</code> nesnesine çalışma zamanında <code>Milk</code>, <code>Caramel</code>, <code>ExtraShot</code> gibi kombinasyonları onlarca alt sınıf oluşturmadan eklemek istiyorsun. Ch07'deki hangi tasarım deseni tam bu problem içindir?</p>
+    <button class="quiz__opt">Observer<span class="why">Observer durum değişikliklerini abonelere bildirmek içindir.</span></button>
+    <button class="quiz__opt">Façade<span class="why">Façade mevcut karmaşık alt sistemlerin önüne tek sade arayüz koyar.</span></button>
+    <button class="quiz__opt" data-correct>Decorator<span class="why">Ch07 slayt 34: Decorator, mevcut bir sınıfın işlevselliğini çalışma zamanında (run-time) dinamik olarak genişletir.</span></button>
+    <button class="quiz__opt">Iterator<span class="why">Iterator bir koleksiyonun elemanlarını standart biçimde dolaşmak içindir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="implementation-issues" data-min="3">
+  <h2>Gerçekleştirim Meseleleri: Yeniden Kullanım ve Konfigürasyon Yönetimi</h2>
+  <p>Ch07, yalnızca programlama dilinin sözdizimine değil, gerçek projelerde kritik olan üç gerçekleştirim konusuna odaklanır:</p>
+  <ul>
+    <li><strong>Yazılım yeniden kullanımı (Software Reuse) — 4 düzey:</strong> <em>Abstraction level</em> (tasarım desenleri), <em>Object level</em> (sınıf kütüphaneleri), <em>Component level</em> (bileşen çatıları), <em>System level</em> (tüm COTS uygulamaları).</li>
+    <li><strong>Konfigürasyon yönetimi (Configuration Management — CM):</strong> Bir takım aynı kod üzerinde çalışırken sürümleri ve değişiklikleri yönetir. Temel faaliyetleri: <em>Version management</em> (Git), <em>System integration</em> (derleme ve paketleme), <em>Problem tracking</em> (hata/issue takibi) ve <em>Release management</em>.</li>
+    <li><strong>Host–Target geliştirme:</strong> Yazılımın geliştirildiği ortam (host — ör. geliştirici dizüstüsü) ile çalıştırılacağı ortam (target — ör. gömülü mikrodenetleyici veya bulut sunucusu) farklıysa çapraz derleyici (cross-compiler) ve hedef simülatörleri gerekir.</li>
+  </ul>
+</section>
+
+<section class="lsec" id="open-source" data-min="2">
+  <h2>Açık Kaynak Geliştirme ve Lisans Modelleri</h2>
+  <p>Açık kaynak (Open-source) yazılımı ticari bir projeye dahil etmeden önce lisans koşulları mutlaka incelenmelidir; çünkü farklı lisanslar kaynak kodunuzu paylaşma zorunluluğu doğurabilir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · 3 Temel Açık Kaynak Lisans Ailesi (Ch07)</span>
+    <ul>
+      <li><strong>GPL (GNU General Public License — Reciprocal / Copyleft):</strong> GPL kodunu yazılımınıza dahil ederseniz, ortaya çıkan yazılımı da GPL altında açık kaynak yayınlamak zorundasınız.</li>
+      <li><strong>LGPL (Lesser GPL):</strong> Açık kaynak kütüphaneyi değiştirmeden kapalı kaynak uygulamanıza dinamik olarak bağlayabilirsiniz; ancak kütüphanenin kendisini değiştirirseniz değişiklikleri açık kaynak sunmanız gerekir.</li>
+      <li><strong>BSD / MIT (Permissive — İzin Verici):</strong> Kaynak kodunuzu açma zorunluluğu olmadan ticari ve kapalı kaynak yazılımlarda serbestçe kullanabilirsiniz (yalnızca telif bildirimini koruyarak).</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse332-l6-q2">
+    <p class="quiz__q">Bir şirket ticari, kapalı kaynak bir finans yazılımında açık kaynak bir grafik kütüphanesi kullanmak istiyor ve kendi kaynak kodunu kamuya açmak istemiyor. Hangi lisans türü şirket için hukuki risk yaratır?</p>
+    <button class="quiz__opt" data-correct>GPL (GNU General Public License)<span class="why">GPL karşılıklı (reciprocal/copyleft) bir lisanstır; GPL bileşenini doğrudan içeren türetilmiş yazılımın da açık kaynak dağıtılmasını zorunlu kılar.</span></button>
+    <button class="quiz__opt">MIT Lisansı<span class="why">MIT izin verici (permissive) bir lisanstır, kapalı kaynak ticari ürünlerde kullanılabilir.</span></button>
+    <button class="quiz__opt">BSD Lisansı<span class="why">BSD de izin verici bir lisanstır; kaynak kodunu açma zorunluluğu getirmez.</span></button>
+  </div>
+</section>
+
+</article>

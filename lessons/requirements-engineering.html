@@ -1,0 +1,83 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Ch04 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch04-req-eng.pdf" target="_blank" rel="noopener noreferrer">Ch04 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Gereksinim Mühendisliği (Requirements Engineering)</h1>
+  <p class="lead">Kullanıcı vs. sistem gereksinimleri, işlevsel olmayan gereksinim metrikleri, tablosal use-case yapısı ve 5 gereksinim doğrulama kontrolü.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="user-vs-system-req" data-min="4">
+  <h2>Kullanıcı Gereksinimleri vs. Sistem Gereksinimleri</h2>
+  <p><strong>Gereksinim mühendisliği (Requirements Engineering — RE)</strong>, müşterinin sistemden beklediği servisleri ve sistemin çalışma/geliştirme kısıtlarını belirleme sürecidir. Gereksinimler iki farklı kitleye hitap ettiği için iki ayrı soyutlama düzeyinde yazılır:</p>
+  <ul>
+    <li><strong>User requirements (Kullanıcı gereksinimleri):</strong> Müşteriler ve yöneticiler için doğal dil + üst düzey diyagramlarla yazılır. Sistemin hangi servisleri sağlayacağını özetler; çözümü önceden dikte etmez.</li>
+    <li><strong>System requirements (Sistem gereksinimleri):</strong> Geliştiriciler ve sözleşme tarafları için yapılandırılmış, ayrıntılı teknik belgedir (ör. dönem projesindeki <strong>SRS — Software Requirements Specification</strong>).</li>
+  </ul>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Paydaşlar (Stakeholders) Kimlerdir?</span>
+    <p>Sadece son kullanıcı (end user) değil; sistem yöneticileri, sistem sahipleri ve dış paydaşlar (ör. Mentcare'de sağlık bakanlığı, hastalar, doktorlar, hemşireler, BT ekibi) da paydaştır. Farklı paydaşların gereksinimleri çoğu zaman <strong>çatışır</strong> — RE sürecindeki <em>negotiation</em> (müzakere) bu çatışmaları çözer.</p>
+  </div>
+</section>
+
+<section class="lsec" id="functional-vs-nonfunctional" data-min="4">
+  <h2>İşlevsel ve İşlevsel Olmayan Gereksinimler (FR vs. NFR)</h2>
+  <p><strong>İşlevsel gereksinimler (Functional requirements)</strong> sistemin <em>ne yapacağını</em>, belirli girdilere nasıl tepki vereceğini tanımlar. <strong>İşlevsel olmayan gereksinimler (Non-functional requirements — NFR)</strong> ise sistemin <em>nasıl davranacağını</em> sınırlayan kalite, performans, güvenlik ve organizasyon kısıtlarıdır. Tek bir NFR'nin karşılanmaması bütün sistemi kullanılamaz hâle getirebilir!</p>
+  <div class="box box--rule"><span class="box__label">Kural · NFR Sınıfları ve 6 Ölçüm Metriği (Ch04)</span>
+    <ul>
+      <li><strong>Ürün gereksinimleri (Product):</strong> <em>Usability</em>, <em>Efficiency</em> (<em>Performance</em>, <em>Space</em>), <em>Dependability</em>, <em>Security</em>.</li>
+      <li><strong>Örgütsel (Organisational) &amp; Dış (External):</strong> Kurum standartları, yasal düzenlemeler, etik ve birlikte çalışabilirlik.</li>
+      <li><strong>NFR tanımlama metrikleri (6 adet):</strong> <em>Speed</em> (işlem/sn, yanıt süresi), <em>Size</em> (MB, ROM), <em>Ease of use</em> (eğitim süresi), <em>Reliability</em> (MTTF, kesinti oranı), <em>Robustness</em> (çökme sonrası toparlanma süresi), <em>Portability</em> (hedef sistem sayısı).</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · Doğrulanabilir Olmayan NFR'ler ve Testability</span>
+    <p>"Sistem kullanımı kolay olmalıdır" cümlesi test edilemez; bunun yerine "Hemşireler 4 saatlik eğitim sonrası saatte en fazla 2 hata ile kayıt girebilmelidir" gibi ölçülebilir bir hedef yazılmalıdır. Ayrıca vizede <strong>Testability</strong> bir NFR metriği olarak, <strong>Diversity</strong> ise NFR türü olarak çeldirici verilmiştir — ikisi de Ch04 tablolarında yoktur!</p>
+  </div>
+  <div data-exam-ref="vize-2021-q15"></div>
+</section>
+
+<section class="lsec" id="elicitation-and-usecases" data-min="4">
+  <h2>Gereksinim Toplama, Senaryolar ve Tablosal Use-Case</h2>
+  <p>Gereksinim mühendisliği sürecinin ana faaliyetleri: <strong>Elicitation and analysis</strong> (toplama ve analiz), <strong>Specification</strong> (belirtim), <strong>Validation</strong> (doğrulama) ve <strong>Management</strong> (değişim yönetimi). Daha ayrıntılı döngüde <em>Inception, Elicitation, Elaboration, Negotiation, Specification, Validation</em> adımları yer alır (<em>Development</em> bu süreçte değildir!).</p>
+  <p>Gereksinim toplama teknikleri: <strong>Görüşmeler (Interviews)</strong> (kapalı ve açık uçlu), <strong>Etnografi (Ethnography)</strong> (kullanıcıyı gerçek iş ortamında gözlemleyerek örtük kuralları yakalama), <strong>Senaryolar (Scenarios)</strong> ve <strong>Kullanım Senaryoları (Use Cases)</strong>.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Tablosal Use-Case'in 6 Bölümü (Ch04/Ch05)</span>
+    <p>Sommerville'in Mentcare tablosal kullanım senaryosunda tam <strong>6 standart satır</strong> vardır:</p>
+    <ol>
+      <li><strong>Actors</strong> (Aktörler)</li>
+      <li><strong>Description</strong> (Açıklama)</li>
+      <li><strong>Data</strong> (Veri)</li>
+      <li><strong>Stimulus</strong> (Tetikleyici)</li>
+      <li><strong>Response</strong> (Yanıt)</li>
+      <li><strong>Comments</strong> (Yorumlar / kısıtlar)</li>
+    </ol>
+    <p><em>Dikkat:</em> <strong>Context</strong> bu tabloda yer almaz!</p>
+  </div>
+  <div class="quiz" id="cse332-l3-q1">
+    <p class="quiz__q">Bir hastanede hemşirelerin resmi prosedürde yazmayan, ancak yoğun saatlerde fiilen uyguladıkları alışkanlıkları keşfetmek için en etkili gereksinim toplama tekniği hangisidir?</p>
+    <button class="quiz__opt" data-correct>Etnografi (Ethnography — gerçek çalışma ortamında gözlem)<span class="why">Ch04: Etnografi, kullanıcıların görüşmelerde ifade etmeyi unuttuğu örtük iş akışlarını ve sosyal etkileşimleri açığa çıkarır.</span></button>
+    <button class="quiz__opt">Yalnızca kapalı uçlu anket göndermek<span class="why">Kapalı uçlu sorular yalnızca analistin önceden bildiği konularda cevap toplar, örtük pratikleri kaçırır.</span></button>
+    <button class="quiz__opt">Kaynak kodu tersine mühendislik etmek<span class="why">Yeni gereksinim toplama aşamasında henüz sistem kodu olmayabilir ve kod insan alışkanlıklarını göstermez.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="requirements-validation" data-min="3">
+  <h2>Gereksinim Doğrulama (Requirements Validation)</h2>
+  <p>Gereksinim belgesindeki bir hatayı yazılım teslim edildikten sonra düzeltmek, tasarım aşamasında düzeltmekten $100\times$ kat daha pahalı olabilir. Bu yüzden belirtim onaylanmadan önce <strong>5 doğrulama kontrolünden</strong> geçirilir:</p>
+  <ol>
+    <li><strong>Validity checks:</strong> Sistem gerçekten kullanıcının ihtiyaç duyduğu işlevleri mi tanımlıyor?</li>
+    <li><strong>Consistency checks:</strong> Gereksinimler arasında çelişki var mı?</li>
+    <li><strong>Completeness checks:</strong> Kullanıcının istediği tüm işlevler ve kısıtlar eksiksiz kapsanmış mı?</li>
+    <li><strong>Realism checks:</strong> Mevcut bütçe, zaman çizelgesi ve teknolojiyle gerçekleştirilebilir mi?</li>
+    <li><strong>Verifiability:</strong> Her gereksinim için sistemin bunu sağladığını kanıtlayacak bir test yazılabilir mi?</li>
+  </ol>
+  <div data-exam-ref="vize-2021-q05"></div>
+  <div class="quiz" id="cse332-l3-q2">
+    <p class="quiz__q">Bir SRS belgesinde Madde 4.2 "Tüm raporlar yalnızca yöneticilere açıktır" derken, Madde 7.1 "Her çalışan tüm klinik raporlarını indirebilir" diyor. Bu hata hangi doğrulama kontrolünde yakalanır?</p>
+    <button class="quiz__opt">Realism check<span class="why">Realism, bütçe ve teknoloji açısından yapılabilirliği kontrol eder.</span></button>
+    <button class="quiz__opt" data-correct>Consistency check (Tutarlılık kontrolü)<span class="why">İki gereksinim birbiriyle doğrudan çelişmektedir; tutarlılık kontrolü bu tür çelişkileri yakalar.</span></button>
+    <button class="quiz__opt">Portability check<span class="why">Portability bir gereksinim doğrulama kontrolü değil, işlevsel olmayan gereksinim metriğidir.</span></button>
+  </div>
+</section>
+
+</article>

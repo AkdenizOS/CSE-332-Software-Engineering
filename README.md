@@ -1,33 +1,34 @@
-## Agile Manifesto
-### Values
-- __Individuals and interactions__ over processes and tools
-- __Working software__ over comprehensive documentation
-- __Customer collobration__ over contract negotiation
-- __Responding to change__ over following a plan
+# CSE 332 — Software Engineering
 
-### Principles
-1. Our highest priority is to satisfy the customer through early and continuous delivery of valuable software.
+Akdeniz Üniversitesi · Bilgisayar Mühendisliği · 3. Sınıf Zorunlu Ders
 
-2. Welcome changing requirements, even late in development. Agile processes harness change for the customer's competitive advantage.
+**Etkileşimli dersler, Lab adımlayıcıları ve çıkmış sınav arşivi:** [akdenizos.org/lec/cse-332/](https://akdenizos.org/lec/cse-332/)
 
-3. Deliver working software frequently, from a couple of weeks to a couple of months, with a preference to the shorter timescale.
+## Ders Planı ve Etkileşimli Konular
 
+| # | Konu | Etkileşimli Ders | Slaytlar |
+|---:|---|---|---|
+| 1 | Yazılım Mühendisliğine Giriş & Süreç Modelleri | [Temeller & Süreçler](https://akdenizos.org/lec/cse-332/?konu=se-foundations-and-processes) | [Ch01](resources/slides/ch01-introduction.pdf) · [Ch02](resources/slides/ch02-sw-processes.pdf) |
+| 2 | Çevik Geliştirme (Agile), XP ve Scrum | [Agile & Scrum](https://akdenizos.org/lec/cse-332/?konu=agile-and-scrum) | [Ch03](resources/slides/ch03-agile-sw-dev.pdf) |
+| 3 | Gereksinim Mühendisliği | [Gereksinim Mühendisliği](https://akdenizos.org/lec/cse-332/?konu=requirements-engineering) | [Ch04](resources/slides/ch04-req-eng.pdf) |
+| 4 | Sistem Modelleme ve UML Diyagramları | [Sistem Modelleme & UML](https://akdenizos.org/lec/cse-332/?konu=system-modeling-uml) | [Ch05](resources/slides/ch05-system-modeling.pdf) |
+| 5 | Mimari Tasarım ve Uygulama Mimarileri | [Mimari Tasarım](https://akdenizos.org/lec/cse-332/?konu=architectural-design) | [Ch06](resources/slides/ch06-architectural-design.pdf) |
+| 6 | Tasarım Desenleri ve Gerçekleştirim | [Tasarım & Gerçekleştirim](https://akdenizos.org/lec/cse-332/?konu=design-and-implementation) | [Ch07](resources/slides/ch07-implementation.pdf) |
+| 7 | Yazılım Testi, TDD ve Doğrulama | [Yazılım Testi & TDD](https://akdenizos.org/lec/cse-332/?konu=software-testing) | [Ch08](resources/slides/ch08-testing.pdf) |
+| 8 | Yazılım Evrimi, Bakım ve Güvenilir Sistemler | [Evrim & Güvenilirlik](https://akdenizos.org/lec/cse-332/?konu=evolution-and-dependability) | [Ch09](resources/slides/ch09-evolution.pdf) · [Ch10](resources/slides/ch10-dependable-systems.pdf) |
 
-4. Business people and developers must work together daily throughout the project.
+- **Soru Bankası & Çıkmış Sınavlar:** [akdenizos.org/lec/cse-332/?sorular](https://akdenizos.org/lec/cse-332/?sorular) (2020–21 Vize, 2020–21 Final, 2019–20 Bütünleme + Konu Alıştırmaları)
+- **Karışık Pratik Modu:** [akdenizos.org/lec/cse-332/?pratik=mixed](https://akdenizos.org/lec/cse-332/?pratik=mixed)
 
-5. Build projects around motivated individuals. Give them the environment and support they need, and trust them to get the job done.
+## Repo Düzeni (AkdenizOS Course Standard v2)
 
-6. The most efficient and effective mothod of conveying information to and within a development team is face-to-face conversation.
-
-
-7. Working software is the primary measure of progress.
-
-8. Agile processes promote sustainable development. The sponsors, developers, and users should be able to maintain a constant pace indefinitely.
-
-9. Continous attention to technical excellence and good design engances agility.
-
-10. Simplicity, the art of maximizing the amount of work not done, is essential.
-
-11. The best architectures, requirements, and designs emerge from self-organizing teams.
-
-12. At regualr interfvals, the team reflects on how to became more effective, then tunes and adjusts its behavior accordingly.
+```text
+README.md        Bu sayfa
+course-info.md   Ders bilgileri, değerlendirme, Agile Manifesto ve terimler sözlüğü
+course.json      akdenizos.org/lec/cse-332/ manifest dosyası
+search.json      Otomatik üretilen arama dizini
+lessons/         8 etkileşimli HTML dersi (Ch01–Ch10 + 2 Lab.stepper simülatörü)
+exams/           questions.json (çıkmış sorular + alıştırmalar) ve archive/ sınav PDF'leri
+assignments/     Sunum ödevi (presentation/) ve dönem projesi SRS şablon/örnekleri (term-project/)
+resources/       slides/ (Ch01–Ch10), books/ (Sommerville, Schach, ASP.NET), notes/, archive/
+```

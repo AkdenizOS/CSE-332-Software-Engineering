@@ -1,0 +1,159 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Ch08 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch08-testing.pdf" target="_blank" rel="noopener noreferrer">Ch08 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Yazılım Testi, TDD ve Doğrulama</h1>
+  <p class="lead">Verification vs. Validation, statik incelemeler, 3 test aşaması, canlı Kara Kutu (Denklik Bölümleri &amp; Sınır Değer) + TDD adımlayıcısı ve kabul testleri.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="vv-and-inspections" data-min="4">
+  <h2>Verification vs. Validation ve Statik İncelemeler</h2>
+  <p>Dijkstra'nın meşhur uyarısı Ch08'in temel ilkesidir: <strong>"Test yalnızca hataların varlığını gösterebilir, yokluğunu asla kanıtlayamaz."</strong> Test süreci iki farklı hedefe hizmet eder:</p>
+  <ul>
+    <li><strong>Validation testing (Geçerleme testi):</strong> Sistemin beklenen normal kullanımda gereksinimleri karşıladığını göstermek. <em>Başarılı test = sistem beklendiği gibi çalışır.</em></li>
+    <li><strong>Defect testing (Hata bulma testi):</strong> Çökme, veri bozulması veya belirtim dışı davranışları ortaya çıkarmak. <em>Başarılı test = sistemde bir hatayı açığa çıkaran (kıran) testtir!</em></li>
+  </ul>
+  <div class="box box--rule"><span class="box__label">Kural · Verification vs. Validation (Boehm)</span>
+    <ul>
+      <li><strong>Verification (Doğrulama):</strong> <em>"Are we building the product right?"</em> — Yazılım kendi belirtimine (specification) uygun mu?</li>
+      <li><strong>Validation (Geçerleme):</strong> <em>"Are we building the right product?"</em> — Yazılım kullanıcının <em>gerçek</em> ihtiyacını karşılıyor mu?</li>
+    </ul>
+  </div>
+  <p><strong>Statik İncelemeler (Software Inspections) vs. Dinamik Test:</strong> İnceleme (kod/tasarım gözden geçirme) programı çalıştırmadan yapılır; bir hata diğer hataları maskelemez ve tamamlanmamış sistemlere de uygulanabilir. Ancak incelemeler performans veya kullanılabilirlik gibi işlevsel olmayan özellikleri test edemez — bu yüzden inceleme ve dinamik test <strong>birbirini tamamlar</strong>.</p>
+</section>
+
+<section class="lsec" id="testing-stages" data-min="4">
+  <h2>Testin 3 Aşaması ve Arayüz Hataları</h2>
+  <p>Ch08'e göre profesyonel bir yazılım üç ana aşamadan geçerek test edilir:</p>
+  <ol>
+    <li><strong>Development testing (Geliştirme ekibi yapar — defect odaklı):</strong>
+      <ul>
+        <li><em>Unit testing:</em> Tekil metot veya sınıfların izole testi (JUnit vb.: <code>Setup → Call → Assertion</code>).</li>
+        <li><em>Component testing:</em> Birleştirilen bileşenlerin <strong>arayüzlerini (interfaces)</strong> test eder. 3 arayüz hatası aranır: <strong>Interface misuse</strong> (parametre sırası/tipi yanlış), <strong>Interface misunderstanding</strong> (çağrılan bileşenin davranışı hakkında yanlış varsayım), <strong>Timing errors</strong> (hız farkından eski veriye erişim).</li>
+        <li><em>System testing:</em> Tümleşik sistemde bileşen etkileşimlerini ve ortaya çıkan (emergent) davranışı test eder.</li>
+      </ul>
+    </li>
+    <li><strong>Release testing (Ayrı bağımsız test ekibi yapar — validation &amp; black-box odaklı):</strong> Gereksinim tabanlı test (ör. Mentcare ilaç alerji uyarıları), senaryo testi, <strong>Performans</strong> ve sistemi kasıtlı aşırı yükleyen <strong>Stres testi (Stress testing)</strong>.</li>
+    <li><strong>User testing (Müşteri ortamında):</strong> <strong>Alpha</strong> (geliştirici sahasında kullanıcılarla), <strong>Beta</strong> (seçili gerçek kullanıcılara sürüm verme) ve <strong>Acceptance testing</strong> (özel yazılımda müşterinin teslim alıp almama kararı).</li>
+  </ol>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · Genel Test Rehberi (Overflow vs. Underflow!)</span>
+    <p>Ch08 genel test rehberine göre: (1) Tüm hata mesajlarını ürettirecek girdiler seç, (2) Girdi tamponlarını <strong>taşıracak (overflow)</strong> girdiler tasarla, (3) Aynı girdiyi defalarca tekrarla, (4) Geçersiz çıktılar üretmeye zorla, (5) Çok büyük veya çok küçük hesaplama sonuçları oluştur. 2020–21 Finalinde <em>"buffer underflow"</em> çeldirici olarak sorulmuştur!</p>
+  </div>
+  <div data-exam-ref="final-2021-q13"></div>
+</section>
+
+<section class="lsec" id="testing-stepper-sec" data-min="6">
+  <h2>Canlı İzleme: Denklik Bölümleri, Sınır Değer Analizi ve TDD</h2>
+  <p>Tüm olası girdileri denemek imkânsızdır. <strong>Kara kutu (Black-box)</strong> testte girdi uzayı aynı davranışı sergileyen <strong>Denklik Bölümlerine (Equivalence Partitions)</strong> bölünür; hatalar çoğunlukla sınır noktalarında toplandığı için her bölümün tam sınırları (<strong>Boundary Value Analysis — BVA</strong>) test edilir.</p>
+  <p>Örneğin bir öğrenci/yaş indirim kuralı $18 \le \text{yaş} \le 65$ aralığında geçerli olsun: 3 denklik bölümü vardır — $x &lt; 18$ (geçersiz düşük), $18 \le x \le 65$ (geçerli), $x &gt; 65$ (geçersiz yüksek) — ve kritik sınır değerler $\{17, 18, 65, 66\}$'dır.</p>
+  <p><strong>Test-Driven Development (TDD)</strong> ise her küçük özellik için önce başarısız olan bir test yazma (<strong>Red</strong>), ardından testi geçecek en sade kodu yazma (<strong>Green</strong>) ve kodu temizleme (<strong>Refactor</strong>) döngüsüdür. Aşağıdaki adımlayıcı gerçek JavaScript fonksiyonu üzerinde önce hatalı (`&lt;` yerine `&lt;=` unutulmuş) kodu yakalayıp TDD ile düzeltmeyi canlı yürütür:</p>
+  <div id="testing-stepper"></div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · TDD'nin 4 Temel Faydası (Ch08)</span>
+    <ol>
+      <li><strong>Code coverage:</strong> Yazılan her kod parçasının en az bir testi olur.</li>
+      <li><strong>Regression testing:</strong> Yeni bir değişiklik yaptığında eski çalışan kodun bozulmadığını anında görürsün.</li>
+      <li><strong>Simplified debugging:</strong> Test kırıldığında hata az önce eklediğin birkaç satırdadır.</li>
+      <li><strong>System documentation:</strong> Testler kodun ne yapması gerektiğini gösteren canlı dokümandır.</li>
+    </ol>
+  </div>
+  <div data-exam-ref="but-2020-q03"></div>
+</section>
+
+<section class="lsec" id="testing-quizzes" data-min="4">
+  <h2>Kavram Kontrolü</h2>
+  <div class="quiz" id="cse332-l7-q1">
+    <p class="quiz__q">Bir yazılım ekibi geliştirdiği e-ticaret sistemini teslim etmeden önce kendi takımından <strong>bağımsız</strong> bir test ekibine veriyor. Bu ekip kaynak koda bakmadan yalnızca gereksinim belgesine göre test senaryoları yazıp sistemin müşteriye verilmeye hazır olup olmadığını doğruluyor. Bu hangi test aşamasıdır?</p>
+    <button class="quiz__opt">Unit testing (Birim testi)<span class="why">Birim testi geliştiriciler tarafından tekil sınıf/metotlar üzerinde yapılır.</span></button>
+    <button class="quiz__opt" data-correct>Release testing (Sürüm testi — kara kutu &amp; geçerleme odaklı)<span class="why">Ch08 slayt 39–40: Release testing geliştirme dışından ayrı bir ekip tarafından, kara kutu yaklaşımıyla sistemin dış kullanıma hazır olduğunu göstermek için yapılır.</span></button>
+    <button class="quiz__opt">Alpha testing<span class="why">Alpha testing gerçek son kullanıcıların geliştirici sahasında yaptığı kullanıcı testidir.</span></button>
+  </div>
+  <div class="quiz" id="cse332-l7-q2">
+    <p class="quiz__q">Bir fonksiyon $10 \le n \le 50$ aralığındaki tamsayıları kabul etmektedir. Denklik bölümleri ve sınır değer analizi (BVA) uygulandığında özellikle hangi kritik sınır değer çiftleri mutlaka test edilmelidir?</p>
+    <button class="quiz__opt">Yalnızca $n = 25$ ve $n = 30$<span class="why">İkisi de geçerli bölgenin ortasındadır; `&lt;` vs `&lt;=` gibi sınır hatalarını (off-by-one) yakalayamazlar.</span></button>
+    <button class="quiz__opt" data-correct>$n \in \{9, 10, 50, 51\}$ (her iki sınırın hemen içi ve hemen dışı) + aralık içinden temsili bir değer<span class="why">Sınır değer analizi tam sınır noktalarını ($10, 50$) ve hemen komşularını ($9, 51$) test ederek off-by-one hatalarını açığa çıkarır.</span></button>
+    <button class="quiz__opt">Yalnızca $n = 0$ ve $n = 1000$<span class="why">Sınırdan çok uzak değerler sınır koşulu hatalarını kaçırır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  // Real JS functions: v1 has an off-by-one boundary bug (age < 65 instead of age <= 65)
+  function eligibleBuggy(age) {
+    if (age < 18 || age >= 65) return "REJECT";
+    return "ACCEPT";
+  }
+  function eligibleFixed(age) {
+    if (age < 18 || age > 65) return "REJECT";
+    return "ACCEPT";
+  }
+  const cases = [
+    { id: "TC-1", age: 12, part: "Geçersiz Düşük (x < 18)", expected: "REJECT", kind: "partition" },
+    { id: "TC-2", age: 17, part: "Alt Sınır Dışı (18 - 1)", expected: "REJECT", kind: "boundary" },
+    { id: "TC-3", age: 18, part: "Alt Sınır İçi (x = 18)", expected: "ACCEPT", kind: "boundary" },
+    { id: "TC-4", age: 35, part: "Geçerli Bölüm (18 ≤ x ≤ 65)", expected: "ACCEPT", kind: "partition" },
+    { id: "TC-5", age: 65, part: "Üst Sınır İçi (x = 65)", expected: "ACCEPT", kind: "boundary" },
+    { id: "TC-6", age: 66, part: "Üst Sınır Dışı (65 + 1)", expected: "REJECT", kind: "boundary" }
+  ];
+
+  // Dynamically generate frames by executing eligibleBuggy and eligibleFixed
+  const frames = [];
+  const covered = new Set();
+  for (let i = 0; i < cases.length; i++) {
+    const tc = cases[i];
+    const actual = eligibleBuggy(tc.age);
+    const pass = actual === tc.expected;
+    covered.add(tc.part);
+    const results = cases.slice(0, i + 1).map(c => {
+      const a = eligibleBuggy(c.age);
+      return { ...c, actual: a, pass: a === c.expected };
+    });
+    frames.push({
+      phase: pass ? "RUN (v1)" : "RED — Hata Yakalandı!",
+      code: "function eligible(age) { return (age >= 18 && age < 65) ? 'ACCEPT' : 'REJECT'; }",
+      ok: pass,
+      curId: tc.id,
+      cov: covered.size,
+      results,
+      caption: pass
+        ? `<strong>${tc.id} (age=${tc.age}):</strong> ${tc.part}. Beklenen <code>${tc.expected}</code>, Gerçek <code>${actual}</code> → <strong>Geçti ✓</strong>.`
+        : `<strong>${tc.id} (age=${tc.age}) — Sınır Hatası Yakalandı!</strong> Belirtim $18 \\le \\text{age} \\le 65$ diyor; v1 kodu <code>age &lt; 65</code> yazdığı için 65 yaşında <code>${actual}</code> döndü (beklenen <code>${tc.expected}</code>). Sadece orta değer (35) test edilseydi bu hata gizli kalacaktı!`
+    });
+  }
+  // Final frame: fix off-by-one bug and re-run entire regression suite (GREEN)
+  const regResults = cases.map(c => {
+    const a = eligibleFixed(c.age);
+    return { ...c, actual: a, pass: a === c.expected };
+  });
+  frames.push({
+    phase: "GREEN — Regresyon Başarılı ✓",
+    code: "function eligible(age) { return (age >= 18 && age <= 65) ? 'ACCEPT' : 'REJECT'; }",
+    ok: true,
+    curId: "ALL",
+    cov: cases.length,
+    results: regResults,
+    caption: "<strong>TDD Fix &amp; Regression:</strong> <code>age &lt; 65</code> koşulu <code>age &lt;= 65</code> olarak düzeltildi ve tüm 6 test (3 denklik bölümü + 4 sınır değer) otomatik yeniden çalıştırıldı: <strong>6/6 Yeşil ✓</strong>."
+  });
+
+  const el = document.getElementById("testing-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Kara Kutu (BVA) & TDD Regresyon İzleyici: eligible(age) ∈ [18, 65]",
+      frames,
+      render(f, idx, stage) {
+        const rows = f.results.map(r => {
+          const isCur = f.curId === r.id || f.curId === "ALL";
+          const border = r.pass ? "var(--ok)" : "var(--bad)";
+          const bg = isCur ? (r.pass ? "var(--ok-bg)" : "var(--bad-bg)") : "var(--paper)";
+          return `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:6px 10px;border:1.5px solid ${border};border-radius:8px;background:${bg};font-size:13px;color:var(--fg)"><span><code>${r.id}</code> · age=<strong>${r.age}</strong> (${r.part})</span><span>Beklenen: <code>${r.expected}</code> · Çıktı: <code>${r.actual}</code> <strong>${r.pass ? "✓" : "✗"}</strong></span></div>`;
+        }).join("");
+        const pct = Math.round((f.cov / cases.length) * 100);
+        stage.innerHTML = `<pre style="margin:0 0 8px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--paper);overflow-x:auto;font-size:12px"><code>${f.code.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</code></pre><div style="display:grid;gap:5px;margin-bottom:8px">${rows}</div><p class="src" style="margin:0">Faz: <strong>${f.phase}</strong> · Bölüm/Sınır Kapsamı: <strong>${f.cov}/${cases.length} (%${pct})</strong></p>`;
+      }
+    });
+  }
+})();
+</script>

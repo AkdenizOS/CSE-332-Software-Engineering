@@ -1,0 +1,97 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Ch01–Ch02 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch01-introduction.pdf" target="_blank" rel="noopener noreferrer">Ch01 Slayt (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch02-sw-processes.pdf" target="_blank" rel="noopener noreferrer">Ch02 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Yazılım Mühendisliğine Giriş ve Süreç Modelleri</h1>
+  <p class="lead">İyi yazılımın temel nitelikleri, 4 temel süreç faaliyeti, Şelale (Waterfall) ile Artımlı (Incremental) geliştirme arasındaki farklar ve tasarım sürecinin adımları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="what-is-se" data-min="4">
+  <h2>Yazılım Mühendisliği Nedir ve Projeler Neden Başarısız Olur?</h2>
+  <p><strong>Yazılım mühendisliği (Software Engineering)</strong>, bir yazılım sisteminin ilk belirtim (specification) aşamasından kullanıma alındıktan sonraki bakım/evrim sürecine kadar tüm üretim aşamalarıyla ilgilenen mühendislik disiplinidir. Yalnızca kod yazmak değil; doğru maliyetle, güvenilir ve sürdürülebilir sistemler üretmektir.</p>
+  <p>İki temel yazılım ürünü kategorisi vardır:</p>
+  <ul>
+    <li><strong>Generic products (Genel ürünler):</strong> Herkese satılmak üzere üretilen sistemler (CAD araçları, ofis yazılımları). Belirtimin sahibi <em>geliştiricidir</em>; değişiklik kararlarını geliştirici verir.</li>
+    <li><strong>Customized products (Özel ürünler):</strong> Belirli bir müşteri için ısmarlama geliştirilen sistemler (hava trafik kontrolü, gömülü kontrol sistemleri). Belirtimin sahibi <em>müşteridir</em>.</li>
+  </ul>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Yazılım Maliyetlerinin Büyük Kısmı Nerededir?</span>
+    <p>Sommerville'in vurguladığı kritik gerçek şudur: <strong>Yazılımı geliştirmekten çok, kullanıma alındıktan sonra değiştirmek (bakım/evrim) maliyetlidir.</strong> Genel ürünlerde geliştirme maliyetinin yaklaşık %60'ı geliştirme, %40'ı testtir; özel (custom) kurumsal yazılımlarda ise uzun vadeli evrim maliyeti ilk geliştirme maliyetinin $2\times$ ile $100\times$ katına çıkabilir.</p>
+  </div>
+  <div class="box box--rule"><span class="box__label">Kural · Sınavda Sık Sorulan 3 Temel Liste (Ch01)</span>
+    <ul>
+      <li><strong>İyi yazılımın 4 temel niteliği (Essential attributes):</strong> <em>Maintainability</em> (bakım kolaylığı), <em>Dependability and security</em> (güvenilirlik ve güvenlik), <em>Efficiency</em> (verimlilik), <em>Acceptability</em> (kabul edilebilirlik / kullanılabilirlik).</li>
+      <li><strong>Yazılımı etkileyen 4 genel mesele (General issues):</strong> <em>Heterogeneity</em> (farklı cihaz/ağ ortamları), <em>Business and social change</em>, <em>Security and trust</em>, <em>Scale</em>.</li>
+      <li><strong>Yazılım mühendisliğinin 3 temel zorluğu (Key challenges):</strong> <em>Coping with increasing diversity</em>, <em>Demands for reduced delivery times</em>, <em>Developing trustworthy software</em>.</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · Başarısızlık Nedenleri</span>
+    <p>Yazılım projelerinin başlıca iki başarısızlık nedeni vardır: <strong>artan sistem karmaşıklığı (increasing system complexity)</strong> ve yazılım mühendisliği yöntemlerinin kullanılmaması. Ayrıca "Readable" veya "Testability" Ch01'deki iyi yazılım nitelikleri tablosunda yer <strong>almaz</strong> — vizede bu çeldiriciler birebir sorulmuştur!</p>
+  </div>
+  <div data-exam-ref="vize-2021-q08"></div>
+</section>
+
+<section class="lsec" id="fundamental-activities" data-min="3">
+  <h2>Tüm Süreçlerde Ortak 4 Temel Faaliyet</h2>
+  <p>Bir yazılım süreci (software process), yazılım üretmek için gereken yapılandırılmış faaliyetler bütünüdür. Süreç modeli ne olursa olsun tüm süreçler şu <strong>4 temel faaliyeti (fundamental activities)</strong> içerir:</p>
+  <ol>
+    <li><strong>Software specification (Belirtim):</strong> Sistemin ne yapacağını ve çalışma kısıtlarını tanımlama.</li>
+    <li><strong>Software development (Design &amp; Implementation):</strong> Sistemin mimarisini tasarlama ve kod olarak gerçekleştirme.</li>
+    <li><strong>Software validation (Doğrulama/Geçerleme):</strong> Sistemin müşterinin istediği şeyi yaptığını kontrol etme ve test etme.</li>
+    <li><strong>Software evolution (Evrim):</strong> Değişen müşteri ve iş ihtiyaçlarına göre sistemi güncelleme.</li>
+  </ol>
+  <div class="box box--trap"><span class="box__label">Tuzak · "Maintenance" ve "Deployment"</span>
+    <p>Vize sınavında "Hangisi 4 temel faaliyetten biri değildir?" sorularında çeldirici olarak <strong>Software deployment</strong> ve <strong>Software maintenance</strong> kullanılır. Sommerville bu dörtlüde maintenance yerine daha kapsayıcı olan <strong>Software evolution</strong> terimini kullanır.</p>
+  </div>
+  <div data-exam-ref="vize-2021-q01"></div>
+</section>
+
+<section class="lsec" id="process-models" data-min="4">
+  <h2>Üç Genel Süreç Modeli: Şelale, Artımlı ve Entegrasyon</h2>
+  <p>Plan-odaklı (plan-driven) süreçlerde tüm adımlar önceden planlanır; çevik (agile) süreçlerde planlama artımlı yapılır. Ders slaytlarında üç temel soyut süreç modeli incelenir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Şelale (Waterfall) Modelinin 5 Aşaması</span>
+    <ol>
+      <li><strong>Requirements analysis and definition</strong> (Gereksinim analizi ve tanımı)</li>
+      <li><strong>System and software design</strong> (Sistem ve yazılım tasarımı)</li>
+      <li><strong>Implementation and unit testing</strong> (Gerçekleştirim ve birim testi)</li>
+      <li><strong>Integration and system testing</strong> (Entegrasyon ve sistem testi)</li>
+      <li><strong>Operation and maintenance</strong> (İşletim ve bakım)</li>
+    </ol>
+    <p><em>Ne zaman uygundur?</em> Gereksinimler önceden iyi anlaşılmış ve değişiklik sınırlıysa: <strong>gömülü sistemler (embedded)</strong>, <strong>kritik sistemler (critical)</strong>, <strong>büyük sistemler (large systems)</strong> ve <strong>sistemler-sistemi (systems of systems)</strong>. Etkileşimli işlem (interactive transaction-based) uygulamaları için uygun değildir!</p>
+  </div>
+  <ul>
+    <li><strong>Artımlı geliştirme (Incremental development):</strong> Belirtim, geliştirme ve doğrulama iç içe yürür. Değişiklik maliyeti düşüktür ve müşteriden erken geri bildirim alınır; ancak süreç görünürlüğü düşebilir ve düzenli refaktörleme yapılmazsa yazılım yapısı zamanla bozulur.</li>
+    <li><strong>Entegrasyon ve yapılandırma (Integration and configuration):</strong> Mevcut yeniden kullanılabilir bileşenlerin / COTS paketlerinin veya web servislerinin birleştirilip yapılandırılmasına dayanır. Risk ve maliyeti düşürür, fakat gereksinimlerden ödün verilebilir.</li>
+  </ul>
+  <div class="quiz" id="cse332-l1-q1">
+    <p class="quiz__q">Bir havayolu firması hızla değişen kampanya ve kullanıcı arayüzü ihtiyaçları olan yeni bir çevrimiçi bilet satış portalı (interactive transaction-based web uygulaması) yaptırmak istiyor. Hangi süreç yaklaşımı daha uygundur?</p>
+    <button class="quiz__opt">Katı Şelale (Waterfall) modeli<span class="why">Şelale modeli gereksinimleri sabit gömülü/kritik sistemler için uygundur; sık değişen etkileşimli web uygulamalarında geri dönüş maliyeti çok yüksektir.</span></button>
+    <button class="quiz__opt" data-correct>Artımlı / Çevik (Incremental / Agile) geliştirme modeli<span class="why">Belirtim, geliştirme ve doğrulama iç içe ilerlediği için kullanıcı geri bildirimi hızlı alınır ve değişen iş kurallarına uyum sağlanır.</span></button>
+    <button class="quiz__opt">Yalnızca tek fazlı bakım modeli<span class="why">Henüz geliştirilmemiş bir ürün bakım modeliyle başlatılmaz.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="design-and-validation" data-min="3">
+  <h2>Bilgi Sistemlerinde Tasarım ve Doğrulama Aşamaları</h2>
+  <p>Ch02 slaytlarında bilgi sistemleri için genel tasarım süreci <strong>4 ana faaliyet</strong> olarak modellenir:</p>
+  <ol>
+    <li><strong>Architectural design:</strong> Sistemin genel yapısı, ana bileşenler ve bunların dağıtımı.</li>
+    <li><strong>Database design:</strong> Sistem veri yapıları ve veritabanı şeması.</li>
+    <li><strong>Interface design:</strong> Bileşenler arası arayüzlerin tanımlanması.</li>
+    <li><strong>Component selection and design:</strong> Yeniden kullanılabilir bileşen arama; yoksa yeni bileşen tasarlama.</li>
+  </ol>
+  <div class="box box--example"><span class="box__label">Örnek · Vaka Çalışması: Mentcare</span>
+    <p>Sommerville boyunca karşımıza çıkan <strong>Mentcare</strong> (Ruh Sağlığı Hasta Kayıt Sistemi), hekimlerin kliniklerde ve çevrimdışı dizüstü bilgisayarlarda hasta kaydı yönetmesini sağlar. En kritik iki kaygısı <strong>Privacy</strong> (hasta verilerinin gizliliği) ve <strong>Safety</strong> (intihar/risk uyarısı ve sistemin ihtiyaç anında erişilebilir olması)'dir.</p>
+  </div>
+  <div class="quiz" id="cse332-l1-q2">
+    <p class="quiz__q">Ch02'deki bilgi sistemleri genel tasarım sürecine göre aşağıdakilerden hangisi 4 ana tasarım faaliyetinden biri <strong>değildir</strong>?</p>
+    <button class="quiz__opt">Architectural design<span class="why">Sistemin genel bileşen yapısını belirleyen ilk ana tasarım faaliyetidir.</span></button>
+    <button class="quiz__opt">Database design<span class="why">Veri yapılarının ve veritabanı temsilinin tasarlanması 4 faaliyetten biridir.</span></button>
+    <button class="quiz__opt" data-correct>Sequence design<span class="why">Sequence diagram bir UML etkileşim diyagramıdır; Ch02 tasarım sürecinde 'Sequence design' adında bir ana faaliyet bulunmaz.</span></button>
+    <button class="quiz__opt">Component selection and design<span class="why">Hazır bileşen seçimi veya yeni bileşen tasarımı 4 faaliyetten biridir.</span></button>
+  </div>
+</section>
+
+</article>

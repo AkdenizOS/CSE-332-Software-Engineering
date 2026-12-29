@@ -1,0 +1,87 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Ch06 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch06-architectural-design.pdf" target="_blank" rel="noopener noreferrer">Ch06 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Mimari Tasarım ve Uygulama Mimarileri</h1>
+  <p class="lead">Mimari tasarım kararları, 4+1 görünümler, MVC/MVP, Repository, Client–Server, Pipe &amp; Filter desenleri ve Dil İşleme Sistemi (LPS) bileşenleri.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="arch-decisions-and-views" data-min="4">
+  <h2>Mimari Tasarım Kararları ve 4+1 Görünümler</h2>
+  <p><strong>Mimari tasarım (Architectural Design)</strong>, gereksinim mühendisliği ile ayrıntılı tasarım arasındaki kritik köprüdür: sistemin ana bileşenlerini ve bunlar arasındaki iletişim yapısını belirler. Çevik süreçlerde bile genel sistem mimarisi erken aşamada tasarlanır; çünkü mimariyi sonradan refaktörlemek çok sayıda bileşeni etkilediği için pahalıdır.</p>
+  <p>İki soyutlama düzeyi vardır: <strong>Architecture in the small</strong> (tek bir programın bileşenlere ayrıştırılması) ve <strong>Architecture in the large</strong> (farklı kurum/sunuculara dağıtılmış karmaşık kurumsal sistemler).</p>
+  <div class="box box--rule"><span class="box__label">Kural · Ch06 Temel Mimari Tasarım Kararları</span>
+    <ul>
+      <li>Tasarlanacak sistem için şablon (template) olabilecek genel bir uygulama mimarisi var mı?</li>
+      <li>Sistem donanım çekirdekleri veya işlemciler arasında nasıl dağıtılacak?</li>
+      <li>Hangi mimari desenler (architectural patterns) kullanılabilir?</li>
+      <li>Sistemi yapılandırmak için temel yaklaşım ne olacak ve bileşenler alt bileşenlere nasıl ayrıştırılacak?</li>
+      <li>Sistemin <strong>işlevsel olmayan gereksinimlerini (NFR)</strong> (performans, güvenlik, emniyet, bakım) en iyi hangi mimari organizasyon karşılar?</li>
+      <li>Mimari nasıl değerlendirilecek ve belgelenecek?</li>
+    </ul>
+  </div>
+  <p><strong>Krutchen'ın 4+1 Mimari Görünüm Modeli:</strong> <em>Logical view</em> (nesne/sınıf soyutlamaları), <em>Process view</em> (çalışma zamanı eşzamanlı süreçler), <em>Development view</em> (kod modüllerinin geliştirme organizasyonu), <em>Physical view</em> (yazılımın donanıma eşlenmesi) + bunları birbirine bağlayan <em>Use-case senaryoları</em>.</p>
+  <div data-exam-ref="vize-2021-q16"></div>
+</section>
+
+<section class="lsec" id="architectural-patterns" data-min="5">
+  <h2>Temel Mimari Desenler (Architectural Patterns)</h2>
+  <p>Mimari desenler, farklı sistemlerde kanıtlanmış organizasyon çözümlerini yeniden kullanmamızı sağlar:</p>
+  <ul>
+    <li><strong>MVC (Model–View–Controller):</strong> Veriyi (Model), sunumu (View) ve kullanıcı etkileşimini (Controller) ayırır. Aynı verinin birden çok görünümde gösterilmesini sağlar.</li>
+    <li><strong>MVP (Model–View–Presenter):</strong> Controller yerine <em>Presenter</em> geçer. Özellikle <strong>Passive View</strong> varyantında View, Model'i hiç tanımaz ve tüm görünüm güncelleme mantığı Presenter içindedir — bu sayede View kolayca mock'lanır ve arayüz mantığına <strong>otomatik birim test</strong> yazmak MVC'ye göre çok daha kolaydır.</li>
+    <li><strong>Layered (Katmanlı) Mimari:</strong> Sistem her biri bir alt katmana dayanan servis katmanlarına ayrılır (ör. Kullanıcı Arayüzü → İletişim → Uygulama Mantığı → Veritabanı). Bir katman arayüzünü koruduğu sürece içi tamamen değiştirilebilir.</li>
+    <li><strong>Repository (Depo) Mimarisi:</strong> Tüm sistem verileri <strong>tek bir merkezi veri deposunda</strong> tutulur; tüm bileşenler bu depo üzerinden veri paylaşır (ör. IDE araçları, derleyici sembol tablosu). <em>Dezavantaj:</em> Merkezi depo tek hata noktasıdır (single point of failure) ve dağıtımı zordur.</li>
+    <li><strong>Client–Server (İstemci–Sunucu):</strong> Servisler ayrı sunuculardan sunulur, istemciler ağ üzerinden erişir. 4 mantıksal katman içerir: <em>Presentation, Data handling, Application processing, Database</em>.</li>
+    <li><strong>Pipe and Filter (Boru ve Filtre):</strong> Girdiyi sırayla işleyip çıktıya dönüştüren işlevsel dönüşümler zinciri (UNIX shell, toplu veri işleme / batch, derleyici aşamaları). <em>Etkileşimli (interactive) sistemler için uygun değildir!</em></li>
+  </ul>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · Merkezi Veri Depolama = Repository</span>
+    <p>"Veri depolamayı merkezileştirmek (centralize data storage) istiyorsak en iyi mimari desen hangisidir?" sorusunun cevabı "Database pattern" değil, <strong>Repository architecture/pattern</strong>'dir!</p>
+  </div>
+  <div data-exam-ref="vize-2021-q28"></div>
+  <div class="quiz" id="cse332-l5-q1">
+    <p class="quiz__q">Bir sistemde ham sensör verileri sırasıyla <code>Temizle → Filtrele → Dönüştür → Raporla</code> aşamalarından geçerek toplu (batch) işleniyor ve etkileşimli bir kullanıcı arayüzü bulunmuyor. En uygun mimari desen hangisidir?</p>
+    <button class="quiz__opt" data-correct>Pipe and Filter (Boru ve Filtre) mimarisi<span class="why">Sıralı veri dönüşümü (batch sequential) gerektiren etkileşimsiz sistemlerde Pipe and Filter en doğal mimaridir.</span></button>
+    <button class="quiz__opt">MVC (Model–View–Controller)<span class="why">MVC etkileşimli kullanıcı arayüzlerinde veri ve görünümü ayırmak için kullanılır.</span></button>
+    <button class="quiz__opt">Peer-to-Peer<span class="why">P2P merkezi olmayan düğümler arası kaynak paylaşımı içindir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="application-architectures" data-min="4">
+  <h2>Uygulama Mimarileri ve 5 Kullanım Amacı</h2>
+  <p>Genel uygulama mimarileri (Generic application architectures), benzer iş alanlarındaki yazılımların paylaştığı şablon yapılardır. Ch06 slayt 33'e göre uygulama mimarilerinin <strong>5 kullanım amacı</strong> vardır:</p>
+  <ol>
+    <li>Mimari tasarım için <strong>başlangıç noktası</strong> (starting point),</li>
+    <li>Bir <strong>tasarım kontrol listesi</strong> (design checklist),</li>
+    <li>Geliştirme ekibinin <strong>işini organize etme</strong> yolu,</li>
+    <li>Bileşenleri <strong>yeniden kullanım (reuse)</strong> açısından değerlendirme aracı,</li>
+    <li>Uygulama türleri hakkında konuşmak için <strong>ortak söz dağarcığı (vocabulary)</strong>.</li>
+  </ol>
+  <p>İki temel uygulama mimarisi öne çıkar: <strong>Transaction Processing Systems</strong> (e-ticaret, ATM, rezervasyon — kullanıcı isteklerini veritabanı işlemlerine çeviren sistemler) ve <strong>Language Processing Systems (LPS)</strong> (derleyiciler, yorumlayıcılar).</p>
+  <div data-exam-ref="vize-2021-q17"></div>
+</section>
+
+<section class="lsec" id="lps-components" data-min="3">
+  <h2>Dil İşleme Sistemlerinin (LPS) 6 Bileşeni</h2>
+  <p>Ch06'da derleyici veya biçimsel dil çeviricisi gibi bir <strong>Language Processing System (LPS)</strong> tam <strong>6 standart bileşenle</strong> modellenir (hem Repository hem de Pipe &amp; Filter mimarisiyle kurulabilir):</p>
+  <ol>
+    <li><strong>Lexical analyzer:</strong> Girdi dilindeki sözcükleri (tokens) iç forma dönüştürür.</li>
+    <li><strong>Symbol table:</strong> Değişken, sınıf ve nesne adları gibi varlık bilgilerini saklar.</li>
+    <li><strong>Syntax analyzer:</strong> Çevrilen dilin sözdizimini (grammar) denetler.</li>
+    <li><strong>Syntax tree:</strong> Derlenen programı temsil eden iç ağaç yapısıdır.</li>
+    <li><strong>Semantic analyzer:</strong> Sözdizimi ağacı ve sembol tablosunu kullanarak anlamsal doğruluğu (tip uyumu vb.) kontrol eder.</li>
+    <li><strong>Code generator:</strong> Sözdizimi ağacında dolaşarak soyut makine kodu üretir.</li>
+  </ol>
+  <div data-exam-ref="vize-2021-q23"></div>
+  <div class="quiz" id="cse332-l5-q2">
+    <p class="quiz__q">Bir derleyicide (LPS) tip uyuşmazlığı gibi anlamsal hataları tespit etmek için hem <em>syntax tree</em> hem de <em>symbol table</em> kullanan bileşen hangisidir?</p>
+    <button class="quiz__opt">Lexical analyzer<span class="why">Lexical analyzer yalnızca karakter dizisini token'lara ayırır.</span></button>
+    <button class="quiz__opt" data-correct>Semantic analyzer<span class="why">Ch06 slayt 43: Semantic analyzer, syntax tree ve symbol table bilgisini birlikte kullanarak anlamsal doğruluğu denetler.</span></button>
+    <button class="quiz__opt">Code generator<span class="why">Code generator anlamsal kontrolden sonra ağaç üzerinde yürüyerek makine kodu üretir.</span></button>
+  </div>
+</section>
+
+</article>

@@ -1,0 +1,244 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "CSE 332",
+ "slug": "cse-332",
+ "repo": "CSE-332-Software-Engineering",
+ "title": "Software Engineering",
+ "program": "cse",
+ "year": 3,
+ "lead": "Yazılım süreç modelleri, Agile/Scrum, gereksinim mühendisliği, UML modelleme, mimari desenler, yazılım testi (TDD), evrim ve güvenilir sistemler — etkileşimli dersler ve çıkmış sınavlar.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=se-foundations-and-processes"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "vize-konulari",
+   "title": "Vize konuları (Ch01–Ch06)",
+   "note": "Yazılım süreçleri, Agile/XP/Scrum, gereksinimler, UML diyagramları ve mimari tasarım",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "se-foundations-and-processes",
+     "file": "lessons/se-foundations-and-processes.html",
+     "title": "Yazılım Mühendisliğine Giriş ve Süreç Modelleri",
+     "lecture": "Ch01–02",
+     "min": 14,
+     "desc": "İyi yazılım nitelikleri, 4 temel süreç faaliyeti, Şelale vs. Artımlı geliştirme ve tasarım adımları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "agile-and-scrum",
+     "file": "lessons/agile-and-scrum.html",
+     "title": "Çevik Geliştirme (Agile), XP ve Scrum",
+     "lecture": "Ch03",
+     "min": 16,
+     "desc": "Agile Manifesto, XP pratikleri, canlı Scrum Sprint & Velocity simülatörü ve büyük sistemlerde ölçekleme."
+    },
+    {
+     "kind": "lesson",
+     "slug": "requirements-engineering",
+     "file": "lessons/requirements-engineering.html",
+     "title": "Gereksinim Mühendisliği (Requirements Engineering)",
+     "lecture": "Ch04",
+     "min": 15,
+     "desc": "İşlevsel/işlevsel olmayan gereksinimler, NFR metrikleri, tablosal use-case ve doğrulama kontrolleri."
+    },
+    {
+     "kind": "lesson",
+     "slug": "system-modeling-uml",
+     "file": "lessons/system-modeling-uml.html",
+     "title": "Sistem Modelleme ve UML Diyagramları",
+     "lecture": "Ch05",
+     "min": 15,
+     "desc": "4 sistem perspektifi, 5 UML diyagramı, sequence self-message, aggregation/composition ve durum modelleri."
+    },
+    {
+     "kind": "lesson",
+     "slug": "architectural-design",
+     "file": "lessons/architectural-design.html",
+     "title": "Mimari Tasarım ve Uygulama Mimarileri",
+     "lecture": "Ch06",
+     "min": 16,
+     "desc": "Mimari kararlar, 4+1 görünümler, MVC/MVP, Repository, Client-Server, Pipe & Filter ve LPS bileşenleri."
+    }
+   ]
+  },
+  {
+   "id": "vize-sorulari",
+   "title": "Vize çıkmış soruları",
+   "note": "2020–21 vize sınavı (resmî cevap anahtarlı) ve karma pratik",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2020–21 Vize Sınavı (çözümlü)",
+     "hash": "2020-2021-vize",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "final-konulari",
+   "title": "Final konuları (Ch07–Ch10 + Dağıtık & SaaS)",
+   "note": "Tasarım desenleri, yazılım testi/TDD, bakım, yeniden mühendislik, güvenilirlik ve dağıtık mimariler",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "design-and-implementation",
+     "file": "lessons/design-and-implementation.html",
+     "title": "Tasarım Desenleri ve Gerçekleştirim",
+     "lecture": "Ch07",
+     "min": 14,
+     "desc": "Build vs. Buy (COTS), GoF desenleri (Observer, Façade, Iterator, Decorator), yeniden kullanım ve açık kaynak lisansları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "software-testing",
+     "file": "lessons/software-testing.html",
+     "title": "Yazılım Testi, TDD ve Doğrulama",
+     "lecture": "Ch08",
+     "min": 18,
+     "desc": "Verification vs. Validation, test aşamaları, canlı Kara Kutu & TDD adımlayıcısı ve kabul testleri."
+    },
+    {
+     "kind": "lesson",
+     "slug": "evolution-and-dependability",
+     "file": "lessons/evolution-and-dependability.html",
+     "title": "Yazılım Evrimi, Bakım ve Güvenilir Sistemler",
+     "lecture": "Ch09–10",
+     "min": 18,
+     "desc": "Miras sistem matrisi, reengineering, code smells, güvenilir süreçler, yedeklilik/çeşitlilik, dağıtık mimariler ve SaaS."
+    }
+   ]
+  },
+  {
+   "id": "final-ve-arsiv",
+   "title": "Final, bütünleme ve alıştırma soruları",
+   "note": "2020–21 final, 2019–20 bütünleme ve tüm konuları kapsayan alıştırma havuzu",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2020–21 Final Sınavı (çözümlü)",
+     "hash": "2020-2021-final",
+     "count": 12
+    },
+    {
+     "kind": "questions",
+     "title": "2019–20 Bahar Bütünleme (Take-Home)",
+     "hash": "2019-2020-butunleme",
+     "count": 4
+    },
+    {
+     "kind": "questions",
+     "title": "Konu Alıştırmaları (kavram kontrolü)",
+     "hash": "alistirma",
+     "count": 15
+    },
+    {
+     "kind": "questions",
+     "title": "Tüm soru bankası & sınav arşivi"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch01 — Introduction",
+   "file": "resources/slides/ch01-introduction.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch02 — Software Processes",
+   "file": "resources/slides/ch02-sw-processes.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch03 — Agile Software Development",
+   "file": "resources/slides/ch03-agile-sw-dev.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch04 — Requirements Engineering",
+   "file": "resources/slides/ch04-req-eng.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch05 — System Modeling",
+   "file": "resources/slides/ch05-system-modeling.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch06 — Architectural Design",
+   "file": "resources/slides/ch06-architectural-design.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch07 — Design and Implementation",
+   "file": "resources/slides/ch07-implementation.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch08 — Software Testing",
+   "file": "resources/slides/ch08-testing.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch09 — Software Evolution",
+   "file": "resources/slides/ch09-evolution.pdf"
+  },
+  {
+   "group": "Ders Slaytları (Sommerville · Prof. Ümit D. Uluşar)",
+   "title": "Ch10 — Dependable Systems",
+   "file": "resources/slides/ch10-dependable-systems.pdf"
+  },
+  {
+   "group": "Özet Notlar & Kitaplar",
+   "title": "Vize Özet Notları (Ch01–Ch06 PDF)",
+   "file": "resources/notes/midterm-summary-ch01-ch06.pdf"
+  },
+  {
+   "group": "Özet Notlar & Kitaplar",
+   "title": "Ian Sommerville — Software Engineering (PDF)",
+   "file": "resources/books/sommerville-software-engineering.pdf"
+  },
+  {
+   "group": "Özet Notlar & Kitaplar",
+   "title": "Stephen Schach — Object-Oriented and Classical Software Engineering 8e (PDF)",
+   "file": "resources/books/schach-object-oriented-classical-se-8e.pdf"
+  },
+  {
+   "group": "Özet Notlar & Kitaplar",
+   "title": "Architecting Modern Web Applications with ASP.NET Core and Azure (PDF)",
+   "file": "resources/books/architecting-modern-web-applications-aspnet-core-azure.pdf"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "Sunum Ödevi Yönergesi (Presentation Homework)",
+   "file": "assignments/presentation/instructions.md"
+  },
+  {
+   "title": "Örnek Sunum — Policy-as-Code (PDF)",
+   "file": "assignments/presentation/20220808005-policy-as-code-presentation.pdf"
+  },
+  {
+   "title": "Dönem Projesi — SRS Şablonu (HW1 DOCX)",
+   "file": "assignments/term-project/srs-template-hw1.docx"
+  },
+  {
+   "title": "Dönem Projesi — Örnek SRS Raporu (HW2 PDF)",
+   "file": "assignments/term-project/example-reports/software-requirement-hw2.pdf"
+  },
+  {
+   "title": "Dönem Projesi — ANTAPP SRS v1.0 (DOCX)",
+   "file": "assignments/term-project/antapp-srs-v1.0-final.docx"
+  }
+ ]
+}

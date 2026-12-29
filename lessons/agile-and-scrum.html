@@ -1,0 +1,176 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Ch03 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch03-agile-sw-dev.pdf" target="_blank" rel="noopener noreferrer">Ch03 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Çevik Geliştirme (Agile), XP ve Scrum</h1>
+  <p class="lead">Agile Manifesto değerleri, Extreme Programming pratikleri, canlı Scrum Sprint &amp; Velocity simülatörü ve büyük sistemlerde çevikliğin sınırları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="agile-manifesto" data-min="4">
+  <h2>Agile Manifesto ve 5 Çevik İlke</h2>
+  <p>1990'ların sonlarında ağır, belge-yoğun plan-odaklı yöntemlerin hızlı değişen iş ortamına yetişememesi üzerine <strong>Çevik (Agile) yöntemler</strong> doğdu. Çevik yaklaşımda belirtim, tasarım ve gerçekleştirim iç içe yürür; çalışan sürümler sık aralıklarla teslim edilir.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Agile Manifesto'nun 4 Değeri</span>
+    <ul>
+      <li><strong>Individuals and interactions</strong> over processes and tools</li>
+      <li><strong>Working software</strong> over comprehensive documentation</li>
+      <li><strong>Customer collaboration</strong> over contract negotiation</li>
+      <li><strong>Responding to change</strong> over following a plan</li>
+    </ul>
+    <p><em>Not:</em> Sağdaki öğeler de değerlidir, ancak soldakilere daha fazla öncelik verilir.</p>
+  </div>
+  <p>Sommerville Ch03 tablosu, tüm çevik yöntemlerin paylaştığı <strong>5 temel ilkeyi</strong> şöyle özetler: <strong>Customer involvement</strong> (müşteri katılımı), <strong>Incremental delivery</strong> (artımlı teslim), <strong>People not process</strong> (süreç değil insan), <strong>Embrace change</strong> (değişimi kucaklama) ve <strong>Maintain simplicity</strong> (sadeliği koruma).</p>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · "People not process" vs. "Customer, not process"</span>
+    <p>2020–21 Vizesinde 5 çevik ilkeden biri <em>"Customer, not process"</em> şeklinde değiştirilip soruldu! Doğru ilke <strong>People not process</strong>'tir — geliştirme ekibinin yetkinliğine güvenip katı prosedürler dayatmamayı ifade eder.</p>
+  </div>
+  <div data-exam-ref="vize-2021-q09"></div>
+</section>
+
+<section class="lsec" id="extreme-programming" data-min="4">
+  <h2>Extreme Programming (XP) Pratikleri</h2>
+  <p><strong>Extreme Programming (XP)</strong>, çevik geliştirmenin en bilinen mühendislik tekniklerini "uç (extreme)" düzeyde uygular. Gereksinimler <strong>User Story (Kullanıcı Hikâyesi)</strong> kartlarıyla ifade edilir ve küçük görevlere bölünür.</p>
+  <div class="box box--rule"><span class="box__label">Kural · XP'nin Temel Pratikleri (Ch03)</span>
+    <ul>
+      <li><strong>Incremental planning</strong> &amp; <strong>Small releases</strong> (sık, küçük sürümler)</li>
+      <li><strong>Simple design</strong> (yalnızca mevcut gereksinimleri karşılayan sade tasarım — <em>Detailed design değil!</em>)</li>
+      <li><strong>Test-first development (TDD)</strong> (koddan önce otomatik birim testi yazma)</li>
+      <li><strong>Refactoring</strong> (yapısal bozulmayı önlemek için sürekli kod iyileştirme)</li>
+      <li><strong>Pair programming</strong> (iki programcının aynı bilgisayarda dinamik eşlerle kod yazması — anlık inceleme ve bilgi paylaşımı)</li>
+      <li><strong>Collective ownership</strong> (kodun tek bir kişiye değil tüm takıma ait olması)</li>
+      <li><strong>Continuous integration</strong> (her görev bitiminde tüm testlerle sisteme entegrasyon)</li>
+      <li><strong>Sustainable pace</strong> (aşırı mesai yok) &amp; <strong>On-site customer</strong> (takım içinde müşteri temsilcisi)</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse332-l2-q1">
+    <p class="quiz__q">Aşağıdakilerden hangisi Extreme Programming (XP) pratiklerinden biri <strong>değildir</strong>?</p>
+    <button class="quiz__opt">Pair programming ve Collective ownership<span class="why">İkisi de kod kalitesini ve ekip içi bilgi paylaşımını artıran temel XP pratikleridir.</span></button>
+    <button class="quiz__opt">Test-first development ve Continuous integration<span class="why">XP'de koddan önce otomatik test yazılır ve değişiklikler sürekli entegre edilir.</span></button>
+    <button class="quiz__opt" data-correct>Detailed design (kodlama öncesi kapsamlı ayrıntılı tasarım)<span class="why">XP bunun tam tersi olan 'Simple design' (basit tasarım) ve sürekli 'Refactoring' pratiklerini benimser.</span></button>
+    <button class="quiz__opt">Sustainable pace ve On-site customer<span class="why">Sürdürülebilir çalışma temposu ve sahada müşteri temsilcisi XP'nin temel taşlarıdır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="scrum-stepper-sec" data-min="5">
+  <h2>Scrum Yönetimi ve Canlı Sprint / Velocity Simülatörü</h2>
+  <p><strong>Scrum</strong>, belirli kodlama pratiklerinden çok yinelemeli proje yönetimine odaklanır. Sabit uzunluklu (genellikle <strong>2–4 hafta</strong>) geliştirme döngülerine <strong>Sprint</strong> denir. Her sprint sonunda <em>"Finalized shippable product"</em> değil, <strong>Potentially shippable product increment</strong> (potansiyel olarak teslim edilebilir ürün artımı) üretilir.</p>
+  <p>Takımın tek bir sprintte tamamlayabildiği iş hacmine <strong>Velocity (Hız)</strong> denir: $V = \sum \text{tamamlanan hikâye puanı}$. Aşağıdaki etkileşimli simülatörde bir Scrum sprintinin adım adım nasıl işlediğini ve ScrumMaster'ın takımı dış müdahaleden nasıl koruduğunu izle:</p>
+  <div id="scrum-stepper"></div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · ScrumMaster Proje Yöneticisi Değildir!</span>
+    <p><strong>Product Owner</strong> iş listesini (Product Backlog) önceliklendirir; <strong>Development Team</strong> kendi kendini organize ederek artımı geliştirir; <strong>ScrumMaster</strong> ise bir kolaylaştırıcıdır (facilitator): günlük Scrum'ları düzenler, engelleri kaldırır ve sprint sırasında takımı dış müdahalelerden yalıtır.</p>
+  </div>
+  <div data-exam-ref="vize-2021-q24"></div>
+</section>
+
+<section class="lsec" id="scaling-agile" data-min="3">
+  <h2>Plan-Odaklı mı, Çevik mi? Büyük Sistemlerde Ölçekleme</h2>
+  <p>Gerçek projelerin çoğu plan-odaklı ve çevik yöntemlerin bir karışımını kullanır. Ch03'e göre bu seçimi belirleyen 3 eksen vardır:</p>
+  <ul>
+    <li><strong>Sistem faktörleri:</strong> <em>System scale</em>, <em>System type</em>, <em>System lifetime</em>, <em>System regulations</em>.</li>
+    <li><strong>Takım faktörleri:</strong> <em>Team competence</em>, <em>Team distribution</em>, <em>Team technology</em>.</li>
+    <li><strong>Kurum faktörleri:</strong> <em>Organization culture</em>, <em>Organization contracts</em>, <em>Organization delivery</em>.</li>
+  </ul>
+  <div class="box box--trap"><span class="box__label">Tuzak · Büyük Sistemlerde Çevikliğin 3 Pratik Sorunu</span>
+    <p>(1) Büyük şirketlerin sabit belirtime dayalı yasal sözleşmeleri çevik yaklaşımla çatışır. (2) Büyük sistemler çoğu zaman mevcut sistemlere bağlı <strong>brownfield</strong> sistemlerdir ve dış regülasyonlar kapsamlı belgeleme zorunlu kılar. (3) Uzun ömürlü sistemlerde ekip üyeleri ayrıldığında dokümantasyon eksikliği <strong>bakım (maintenance)</strong> krizine yol açar.</p>
+  </div>
+  <div class="quiz" id="cse332-l2-q2">
+    <p class="quiz__q">Uzun ömürlü (15+ yıl), katı yasal regülasyonlara tabi bir medikal sistem geliştirilirken yalnızca saf (pure) çevik yöntem kullanmak neden risklidir?</p>
+    <button class="quiz__opt" data-correct>Regülasyonlar kapsamlı güvenlik/süreç dokümantasyonu gerektirir ve ilk ekip ayrıldığında belge eksikliği uzun vadeli bakımı zorlaştırır<span class="why">Ch03 slayt 41–45: Uzun ömürlü ve regülasyonlu sistemlerde (ör. güvenlik vakası / safety case) ön analiz ve dokümantasyon zorunludur.</span></button>
+    <button class="quiz__opt">Çevik yöntemlerde hiçbir birim testi yazılmaz<span class="why">Tam tersine, çevik yöntemler (özellikle XP) test-öncelikli geliştirmeyi ve otomatik testleri merkeze alır.</span></button>
+    <button class="quiz__opt">Scrum yalnızca donanım projelerinde çalışır<span class="why">Scrum doğrudan yazılım proje yönetimi için tasarlanmıştır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const backlog = [
+    { id: "US-1", title: "Hasta kaydı oluşturma", pts: 8 },
+    { id: "US-2", title: "İlaç alerji uyarısı", pts: 5 },
+    { id: "US-3", title: "Randevu takvimi", pts: 8 },
+    { id: "US-4", title: "Aylık klinik raporu", pts: 5 }
+  ];
+  const prevVelocity = 20;
+  // Dynamically derive sprint plan from backlog & prevVelocity
+  let acc = 0;
+  const selected = [];
+  const deferred = [];
+  for (const item of backlog) {
+    if (acc + item.pts <= prevVelocity) {
+      selected.push(item);
+      acc += item.pts;
+    } else {
+      deferred.push(item);
+    }
+  }
+  const doneInSprint = selected.slice(0, 2); // US-1 (8) + US-2 (5) = 13 + partial US-3 completed on day 14 = 21 if 3, or let's simulate US-1, US-2, US-3 -> 8+5+8=21 > 20, so selected=[US-1(8), US-2(5), US-4(5)]? Wait: 8+5=13, +8=21>20 so US-3 deferred, US-4(5) fits -> 18 pts!
+  const plannedPts = selected.reduce((s, x) => s + x.pts, 0);
+  const completedPts = selected.reduce((s, x) => s + x.pts, 0);
+  const stages = ["Backlog", "Planlama", "Sprint (Günlük)", "Review", "Retrospective"];
+  const frames = [
+    {
+      stage: 0, day: 0, rem: backlog.reduce((s, x) => s + x.pts, 0), vel: prevVelocity,
+      blocked: false, badge: "Product Owner önceliklendirdi",
+      items: backlog.map(b => ({ ...b, st: "backlog" })),
+      caption: "<strong>1. Product Backlog:</strong> Product Owner 4 kullanıcı hikâyesini (toplam " + backlog.reduce((s, x) => s + x.pts, 0) + " puan) iş değerine göre sıraladı. Takımın önceki hızı (Velocity): <strong>" + prevVelocity + " puan/sprint</strong>."
+    },
+    {
+      stage: 1, day: 1, rem: plannedPts, vel: prevVelocity,
+      blocked: false, badge: "Sprint Backlog kilitlendi (" + plannedPts + " / " + prevVelocity + " puan)",
+      items: backlog.map(b => ({ ...b, st: selected.includes(b) ? "todo" : "deferred" })),
+      caption: "<strong>2. Sprint Planning:</strong> Kapasite (" + prevVelocity + " puan) dikkate alınarak " + selected.map(s => "<code>" + s.id + "</code>").join(", ") + " seçildi (" + plannedPts + " puan). Kapasiteyi aşan " + deferred.map(d => "<code>" + d.id + "</code>").join(", ") + " sonraki sprinte bırakıldı."
+    },
+    {
+      stage: 2, day: 5, rem: plannedPts - selected[0].pts, vel: prevVelocity,
+      blocked: true, badge: "Dış müdahale! ScrumMaster devrede",
+      items: backlog.map(b => ({ ...b, st: b.id === selected[0].id ? "done" : (selected.includes(b) ? "wip" : "deferred") })),
+      caption: "<strong>3. Daily Scrum (Gün 5):</strong> <code>US-1</code> bitti. Yönetim sprint ortasında acil yeni özellik eklemek istedi; <strong>ScrumMaster</strong> takımı yalıttı ve isteği bir sonraki sprint için Product Backlog'a yönlendirdi."
+    },
+    {
+      stage: 2, day: 10, rem: selected[selected.length - 1].pts, vel: prevVelocity,
+      blocked: false, badge: "Kalan iş: " + selected[selected.length - 1].pts + " puan",
+      items: backlog.map(b => ({ ...b, st: (b.id === selected[0].id || b.id === selected[1].id) ? "done" : (selected.includes(b) ? "wip" : "deferred") })),
+      caption: "<strong>4. Daily Scrum (Gün 10):</strong> <code>US-1</code> ve <code>US-2</code> otomatik testlerden geçip entegre edildi. Takım son görev olan <code>" + selected[selected.length - 1].id + "</code> üzerinde pair programming ile çalışıyor."
+    },
+    {
+      stage: 3, day: 14, rem: 0, vel: completedPts,
+      blocked: false, badge: "Potentially Shippable Increment ✓",
+      items: backlog.map(b => ({ ...b, st: selected.includes(b) ? "done" : "deferred" })),
+      caption: "<strong>5. Sprint Review (Gün 14):</strong> Seçilen tüm hikâyeler (" + completedPts + " puan) paydaşlara canlı gösterildi. Çıktı: <em>Potentially Shippable Product Increment</em>."
+    },
+    {
+      stage: 4, day: 14, rem: 0, vel: completedPts,
+      blocked: false, badge: "Yeni Velocity = " + completedPts + " puan",
+      items: backlog.map(b => ({ ...b, st: selected.includes(b) ? "done" : "deferred" })),
+      caption: "<strong>6. Sprint Retrospective:</strong> Takım neyin iyi gittiğini değerlendirdi ve sonraki sprint için güncel <strong>Velocity = " + completedPts + " puan</strong> olarak kaydedildi. Yeni döngü başlıyor."
+    }
+  ];
+  const el = document.getElementById("scrum-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Scrum Sprint Yaşam Döngüsü (2 Haftalık Sprint)",
+      frames,
+      render(f, idx, stage) {
+        const nav = stages.map((name, i) => {
+          const active = i === f.stage;
+          const border = active ? (f.blocked ? "var(--bad)" : "var(--accent)") : "var(--border-strong)";
+          const bg = active ? (f.blocked ? "var(--bad-bg)" : "var(--accent-bg, var(--paper))") : "var(--paper)";
+          return `<div style="padding:6px 10px;border:2px solid ${border};border-radius:8px;background:${bg};font-size:13px;font-weight:${active?700:500};color:var(--fg)">${i+1}. ${name}</div>`;
+        }).join('<span style="color:var(--fg-subtle);font-weight:700">→</span>');
+        const rows = f.items.map(it => {
+          const map = {
+            backlog: { txt: "Backlog", b: "var(--border-strong)", bg: "var(--paper)" },
+            deferred: { txt: "Sonraki Sprint", b: "var(--border)", bg: "var(--paper)" },
+            todo: { txt: "Planlandı", b: "var(--accent)", bg: "var(--paper)" },
+            wip: { txt: "Geliştiriliyor", b: "var(--warn, var(--accent))", bg: "var(--paper)" },
+            done: { txt: "Tamamlandı ✓", b: "var(--ok)", bg: "var(--ok-bg)" }
+          }[it.st];
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid ${map.b};border-radius:8px;background:${map.bg};color:var(--fg);font-size:13px"><span><code>${it.id}</code> · ${it.title} <strong>(${it.pts}p)</strong></span><span style="font-weight:600">${map.txt}</span></div>`;
+        }).join("");
+        stage.innerHTML = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px">${nav}</div><div style="display:grid;gap:6px;margin-bottom:8px">${rows}</div><p class="src" style="margin:0">Gün: <strong>${f.day}/14</strong> · Kalan İş: <strong>${f.rem} puan</strong> · Durum: <strong>${f.badge}</strong></p>`;
+      }
+    });
+  }
+})();
+</script>

@@ -1,0 +1,84 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Ch05 · <a href="https://github.com/AkdenizOS/CSE-332-Software-Engineering/blob/main/resources/slides/ch05-system-modeling.pdf" target="_blank" rel="noopener noreferrer">Ch05 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Sistem Modelleme ve UML Diyagramları</h1>
+  <p class="lead">4 sistem perspektifi, 5 temel UML diyagramı, Sequence diyagramında ok/self-message kuralları, Class diyagramında Aggregation ve davranışsal modeller.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="perspectives-and-uml" data-min="4">
+  <h2>4 Sistem Perspektifi ve 5 Temel UML Diyagramı</h2>
+  <p><strong>Sistem modelleme (System Modeling)</strong>, bir sistemi farklı açılardan soyut grafiksel modellerle temsil etme sürecidir. Tek bir diyagram bütün sistemi anlatmaya yetmez; bu nedenle <strong>4 farklı perspektif</strong> kullanılır:</p>
+  <ol>
+    <li><strong>External perspective (Dış / Bağlam):</strong> Sistemin çevresi ve sınırları (<em>Context model</em>).</li>
+    <li><strong>Interaction perspective (Etkileşim):</strong> Sistem–çevre ve bileşenler arası etkileşimler (<em>Use case</em>, <em>Sequence</em>).</li>
+    <li><strong>Structural perspective (Yapısal):</strong> Sistemin organizasyonu ve işlenen verinin yapısı (<em>Class diagram</em>).</li>
+    <li><strong>Behavioral perspective (Davranışsal):</strong> Sistemin veri ve olaylara dinamik tepkisi (<em>Activity</em>, <em>State</em>).</li>
+  </ol>
+  <div class="box box--rule"><span class="box__label">Kural · Ch05'teki 5 Temel UML Diyagram Türü</span>
+    <ul>
+      <li><strong>Activity diagrams:</strong> Bir süreçteki veya veri işlemedeki adımlar ve kararlar.</li>
+      <li><strong>Use case diagrams:</strong> Aktörler ile sistem arasındaki etkileşim özeti.</li>
+      <li><strong>Sequence diagrams:</strong> Belirli bir kullanım senaryosunda aktör ve nesneler arası <em>zaman sıralı</em> mesajlaşma.</li>
+      <li><strong>Class diagrams:</strong> Sistemdeki nesne sınıfları ve aralarındaki ilişkiler (associations).</li>
+      <li><strong>State diagrams:</strong> Sistemin iç ve dış olaylara (events) göre durum geçişleri.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="vize-2021-q21"></div>
+</section>
+
+<section class="lsec" id="context-and-sequence" data-min="4">
+  <h2>Bağlam (Context) ve Etkileşim (Sequence) Diyagramları</h2>
+  <p><strong>Context model</strong>, geliştirilen sistemin dışındaki diğer kurumsal sistemleri (ör. Mentcare'in çevresindeki <em>Patient record system</em>, <em>Appointments</em>, <em>Management reporting</em> veya <em>Weather Station</em> çevresindeki uydu/kontrol sistemleri) gösterir. Böylece <strong>sistem sınırı (system boundary)</strong> netleşir: neyi biz kodlayacağız, ne dış sistemden gelecek?</p>
+  <p><strong>Sequence diagram</strong> ise tek bir use-case örneğindeki mesaj sırasını yukarıdan aşağıya zaman ekseninde gösterir:</p>
+  <ul>
+    <li>Aktörler ve nesneler üstte listelenir; altlarına dikey <strong>kesikli yaşam çizgisi (dotted lifeline)</strong> iner.</li>
+    <li>Nesneler arası çağrı/etkileşim mesajları <strong>düz (solid) etiketli oklarla</strong> gösterilir; yalnızca dönüş yanıtları (return) kesikli okla gösterilir.</li>
+    <li>Bir nesnenin kendi metodunu çağırması için yaşam çizgisinden çıkıp kendine dönen <strong>U biçimli ok</strong> çizilir: buna <strong>Self message</strong> denir.</li>
+    <li>Koşullu dallanmalar (ör. ödeme başarılı / başarısız) <code>alt</code> çerçevesi (alternative box) içine alınır.</li>
+  </ul>
+  <div class="box box--trap"><span class="box__label">Sınav Tuzağı · Sequence Diyagramında Çizgi Türleri</span>
+    <p>2020–21 Vizesinde <em>"Interactions between objects are indicated by dashed lines"</em> ifadesi <strong>YANLIŞ</strong> olarak soruldu! Etkileşim çağrıları <strong>düz (solid) etiketli oklarla</strong> gösterilir. Ayrıca U biçimli okun adı (<strong>Self message</strong>) doldurma sorusu olarak çıkmıştır.</p>
+  </div>
+  <div data-exam-ref="vize-2021-q29"></div>
+</section>
+
+<section class="lsec" id="structural-class-diagrams" data-min="4">
+  <h2>Yapısal Modelleme: Sınıf Diyagramları ve Aggregation</h2>
+  <p><strong>Class diagram</strong>, sistemdeki sınıfları, niteliklerini, metotlarını ve aralarındaki bağları (associations) çokluk (multiplicity: <code>1</code>, <code>0..*</code>, <code>1..*</code>) bilgileriyle gösterir.</p>
+  <ul>
+    <li><strong>Generalization (Genelleme / Kalıtım):</strong> Alt sınıftan üst sınıfa bakan içi boş üçgen ok (<code>Doctor ▷— HospitalDoctor</code>). Ortak özellikler üst sınıfta toplanır.</li>
+    <li><strong>Aggregation (Bütünleme — <code>◇</code>):</strong> Bütün tarafındaki sınıfın yanına eklenen <strong>içi boş baklava (diamond)</strong> şekli, "bir nesnenin diğer nesnelerden oluştuğunu" (part-of) gösterir. Örneğin Ch05'te <code>PatientRecord</code>, 1 <code>Patient</code> ve <code>1..*</code> <code>Consultation</code> kayıtlarının bütünlemesidir.</li>
+    <li><strong>Composition (Bileşim — <code>◆</code>):</strong> İçi dolu baklava; parça bütün olmadan tek başına yaşayamaz.</li>
+  </ul>
+  <div data-exam-ref="vize-2021-q04"></div>
+  <div class="quiz" id="cse332-l4-q1">
+    <p class="quiz__q">Bir scooter kiralama sisteminde <code>RentalOrder</code> sınıfı ile <code>Scooter</code> sınıfı arasında "kiralama kaydı scooter'ı referans tutar ama kiralama bitince scooter yaşamaya devam eder" ilişkisi kuruluyor. Hangi gösterim uygundur?</p>
+    <button class="quiz__opt" data-correct>Aggregation (<code>RentalOrder</code> yanında içi boş baklava <code>◇</code>)<span class="why">Parçanın (Scooter) yaşam döngüsü bütünden (RentalOrder) bağımsız olduğundan Aggregation uygundur.</span></button>
+    <button class="quiz__opt">Generalization (<code>Scooter</code>, <code>RentalOrder</code>'ın alt sınıfıdır)<span class="why">Scooter bir kiralama siparişi değildir (is-a ilişkisi yok).</span></button>
+    <button class="quiz__opt">Self message (U biçimli ok)<span class="why">Self message sınıf diyagramına değil, sequence diyagramına aittir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="behavioral-models" data-min="3">
+  <h2>Davranışsal Modeller: Veri-Odaklı vs. Olay-Odaklı</h2>
+  <p>Sistemin çalışma anındaki dinamik davranışını iki tür uyaran (stimulus) tetikler:</p>
+  <div class="box box--example"><span class="box__label">Örnek · İki Davranışsal Perspektif (Ch05)</span>
+    <ul>
+      <li><strong>Data-driven modeling (Activity Diagram):</strong> Girdi verisinin adım adım işlenip çıktıya dönüşmesini gösterir. Örnek: <em>Insulin Pump</em> (kan şekeri sensör verisi → doz hesaplama → pompa komutu) veya 2019–20 Bütünlemede sorulan <em>Bank ATM Para Yatırma</em> süreci.</li>
+      <li><strong>Event-driven modeling (State Diagram):</strong> Sistemin sonlu sayıda durumunu ve dış olaylarla (events) bu durumlar arasındaki geçişlerini gösterir. Örnek: <em>Mikrodalga Fırın</em> (Waiting → Full Power → Operation → Disabled) veya <em>Weather Station</em>.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="but-2020-q02"></div>
+  <div class="quiz" id="cse332-l4-q2">
+    <p class="quiz__q">Bir akıllı termostatın <code>Idle</code>, <code>Heating</code>, <code>Cooling</code> ve <code>Error</code> durumları arasında sıcaklık eşiği veya sensör arızası olaylarıyla nasıl geçiş yaptığını göstermek için hangi UML diyagramı seçilmelidir?</p>
+    <button class="quiz__opt">Context model<span class="why">Context model dış sistem sınırlarını gösterir, iç durum geçişlerini değil.</span></button>
+    <button class="quiz__opt">Class diagram<span class="why">Class diagram statik sınıf yapısını gösterir, olay-odaklı durum geçişlerini değil.</span></button>
+    <button class="quiz__opt" data-correct>State diagram (Durum diyagramı)<span class="why">Olay-odaklı (event-driven) durum geçişleri UML State diagram ile modellenir.</span></button>
+  </div>
+</section>
+
+</article>
